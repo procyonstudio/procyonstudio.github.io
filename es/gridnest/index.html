@@ -15,9 +15,7 @@
 <link rel="icon" href="../../img/simbolo.svg" type="image/svg+xml">
 <link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="../../img/simbolo-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap">
+<link rel="preload" href="../../fuentes/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../estilo.css">
 </head>
 <body>
@@ -31,17 +29,80 @@
   </nav>
 </div></header>
 <main id="contenido">
+<nav class="indice" aria-label="En esta página"><a href="#funciones">Funciones clave</a><a href="#galeria">De un vistazo</a><a href="#primero">Tu primera hoja en 5 pasos</a><a href="#guia">Guía paso a paso</a><a href="#atajos">Atajos de teclado</a><a href="#problemas">Si algo no funciona</a><a href="#compatibilidad">Compatibilidad</a></nav>
 
 <section class="cabecera">
   <img class="icono" src="../../gridnest/img/icono.png" width="104" height="104" alt="">
   <div>
     <h1>GridNest</h1>
     <p class="entrada"><strong>Plugin para Adobe Illustrator.</strong> Repite tus diseños en cuadrículas exactas sobre la hoja, con marcas de corte y series numeradas, listas para imprimir y cortar.</p>
-    <p class="acciones"><span class="boton apagado" aria-disabled="true">Pronto en Adobe Exchange</span><a class="boton secundario" href="#guia">Guía paso a paso</a></p>
+    <p class="acciones"><span class="boton apagado" aria-disabled="true">Pronto en Adobe Exchange</span></p>
   </div>
 </section>
 
-<section class="seccion">
+<section class="seccion demo-sec" id="demo">
+  <h2>Pruébalo aquí</h2>
+  <p class="sub">Es el panel real con diseños de ejemplo. Prueba la cuadrícula, Ajustar a la mesa, las series y las copias, y mira el resultado en la mesa. No se sube nada y no necesitas Illustrator.</p>
+  <div class="demo">
+    <div class="demo-marco">
+    <div class="demo-ventana" data-tono="negro" style="width:940px">
+      <div class="demo-pestana">
+        <b>GridNest</b><span class="demo-vivo">Demo en vivo · prueba cualquier control</span>
+        <span class="demo-tonos" role="group" aria-label="Color de la interfaz"><button type="button" data-tono="negro" aria-pressed="true" title="Negro" aria-label="Negro"></button><button type="button" data-tono="gris-oscuro" aria-pressed="false" title="Gris oscuro" aria-label="Gris oscuro"></button><button type="button" data-tono="gris-claro" aria-pressed="false" title="Gris claro" aria-label="Gris claro"></button><button type="button" data-tono="casi-blanco" aria-pressed="false" title="Casi blanco" aria-label="Casi blanco"></button></span>
+        <button type="button" class="demo-boton" data-accion="numeros" aria-pressed="false">Ocultar números</button>
+        <button type="button" class="demo-boton" data-accion="reiniciar" title="Vacía la hoja y conserva la lista de stickers">Reiniciar demo</button>
+        <button type="button" class="demo-nat" aria-label="Menú del panel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><div class="demo-menu" hidden><button type="button">Configuración de GridNest…</button></div>
+      </div>
+      <div class="demo-cuerpo"><div class="demo-mesa" aria-label="Mesa de trabajo de Illustrator con el resultado"></div>
+      <iframe title="Panel de GridNest, demo en vivo" data-src="../../gridnest/demo/panel.html" style="height:640px;width:334px;margin-left:-14px"></iframe></div>
+      <p class="demo-carga">Cargando el panel…</p>
+    </div>
+    </div>
+    <p class="demo-pie">Toca un número en la demo, o aquí abajo, para ver qué hace cada control.</p>
+    <figure class="demo-foto"><img src="../../gridnest/img/es/1.png" width="1360" height="800" alt="GridNest" loading="lazy"><figcaption>La demo en vivo necesita una pantalla más ancha. Abre esta página en una computadora para probarla.</figcaption></figure>
+  </div>
+  <ol class="leyenda" aria-label="Controles de la demo">
+    <li><button type="button" data-n="1" aria-pressed="false"><span class="num">1</span><span><strong>Pestañas</strong>Cuadrícula repite un diseño en filas y columnas, Series reparte tus piezas en series y Repetir hace copias en una dirección.</span></button></li>
+    <li><button type="button" data-n="2" aria-pressed="false"><span class="num">2</span><span><strong>Vista previa</strong>Un esquema rápido de lo que se va a crear con los valores actuales, antes de pulsar.</span></button></li>
+    <li><button type="button" data-n="3" aria-pressed="false"><span class="num">3</span><span><strong>Filas y columnas</strong>Cuántas piezas a lo ancho y a lo alto. Pulsa el icono de una casilla para igualarla con su pareja.</span></button></li>
+    <li><button type="button" data-n="4" aria-pressed="false"><span class="num">4</span><span><strong>Separación</strong>El espacio entre filas y entre columnas. Puedes escribir cuentas y otras unidades, como 1+0.5in.</span></button></li>
+    <li><button type="button" data-n="5" aria-pressed="false"><span class="num">5</span><span><strong>Alinear y medir</strong>Dónde va la cuadrícula en la mesa, y si la pieza se mide por su borde visible o el geométrico.</span></button></li>
+    <li><button type="button" data-n="6" aria-pressed="false"><span class="num">6</span><span><strong>Márgenes</strong>El espacio que queda libre alrededor de la mesa. Ajustar a la mesa solo llena por dentro.</span></button></li>
+    <li><button type="button" data-n="7" aria-pressed="false"><span class="num">7</span><span><strong>Marcas de corte</strong>Largo, grosor (siempre en puntos) y distancia. Absoluta: solo por fuera de la cuadrícula. Relativa: alrededor de cada pieza.</span></button></li>
+    <li><button type="button" data-n="8" aria-pressed="false"><span class="num">8</span><span><strong>Color de las marcas</strong>Valores CMYK o RGB, o elígelo con el selector de color de Illustrator.</span></button></li>
+    <li><button type="button" data-n="9" aria-pressed="false"><span class="num">9</span><span><strong>Agrupar</strong>Qué queda agrupado: solo las marcas, solo las piezas, todo o nada.</span></button></li>
+    <li><button type="button" data-n="10" aria-pressed="false"><span class="num">10</span><span><strong>Girar para que quepan más</strong>Con Ajustar a la mesa, gira el diseño 90° solo cuando así caben más piezas.</span></button></li>
+    <li><button type="button" data-n="11" aria-pressed="false"><span class="num">11</span><span><strong>Crear y Ajustar a la mesa</strong>Crear hace la cuadrícula con tus filas y columnas; Ajustar a la mesa calcula cuántas caben en la mesa. Un solo Deshacer la quita entera.</span></button></li>
+    <li><button type="button" data-n="12" aria-pressed="false"><span class="num">12</span><span><strong>Series: filas y columnas</strong>Cuántas series a lo ancho y a lo alto: 2 × 2 son 4 series. Las piezas seleccionadas se reparten entre ellas, en orden de lectura.</span></button></li>
+    <li><button type="button" data-n="13" aria-pressed="false"><span class="num">13</span><span><strong>Tamaño y separación de piezas</strong>La medida de cada pieza por su lado mayor (0 la deja como está) y el espacio entre piezas dentro de cada serie.</span></button></li>
+    <li><button type="button" data-n="14" aria-pressed="false"><span class="num">14</span><span><strong>Una mesa por serie</strong>Cada serie va en su propia mesa, con su sangrado, la separación entre mesas y su nombre (prefijo, nombre y sufijo; $ se cambia por el número de la serie).</span></button></li>
+    <li><button type="button" data-n="15" aria-pressed="false"><span class="num">15</span><span><strong>Crear y Alinear</strong>Crear reparte tus piezas en las series. Alinear vuelve a poner cada serie en el centro de su mesa o, si no hay mesas, en filas y columnas.</span></button></li>
+    <li><button type="button" data-n="16" aria-pressed="false"><span class="num">16</span><span><strong>Punto de referencia</strong>Hacia dónde van las copias. Relativa: una tras otra, con X e Y como espacio libre entre ellas. Absoluta: X e Y medidos desde la mesa.</span></button></li>
+    <li><button type="button" data-n="17" aria-pressed="false"><span class="num">17</span><span><strong>Número de copias</strong>Cuántas copias hacer. Con 0 el objeto solo se mueve. Aplicar a cada objeto repite cada objeto seleccionado por separado.</span></button></li>
+    <li><button type="button" data-n="18" aria-pressed="false"><span class="num">18</span><span><strong>Copias fantasma</strong>Copias transparentes y provisionales: se reemplazan al volver a aplicar, hasta que te guste el resultado.</span></button></li>
+    <li><button type="button" data-n="19" aria-pressed="false"><span class="num">19</span><span><strong>Aplicar y Aplicar a las copias</strong>Aplicar hace las copias con los valores actuales. Aplicar a las copias rehace las últimas copias con los valores nuevos, desde el mismo original.</span></button></li>
+  </ol>
+  <script type="application/json" id="demo-datos">{"ancho":940,"alto":640,"minimo":0.6,"flexible":0,"altoMin":0,"margen":14,"clave":"gridnest-dev","pista":"Toca un número en la demo, o aquí abajo, para ver qué hace cada control.","textos":{"ocultar":"Ocultar números","mostrar":"Mostrar números","de":"{0} de {1}"},"marcas":[{"sel":"#tabs","pos":"izq","t":"Pestañas","d":"Cuadrícula repite un diseño en filas y columnas, Series reparte tus piezas en series y Repetir hace copias en una dirección."},{"sel":"#pv","pos":"izq","t":"Vista previa","d":"Un esquema rápido de lo que se va a crear con los valores actuales, antes de pulsar."},{"sel":"[data-k=\"rows\"]","pos":"izq","si":"[data-tab=\"grid\"][aria-selected=\"true\"]","ir":"[data-tab=\"grid\"]","t":"Filas y columnas","d":"Cuántas piezas a lo ancho y a lo alto. Pulsa el icono de una casilla para igualarla con su pareja."},{"sel":"[data-k=\"gy\"]","pos":"izq","si":"[data-tab=\"grid\"][aria-selected=\"true\"]","ir":"[data-tab=\"grid\"]","t":"Separación","d":"El espacio entre filas y entre columnas. Puedes escribir cuentas y otras unidades, como 1+0.5in."},{"sel":"[data-k=\"align\"]","pos":"izq","si":"[data-tab=\"grid\"][aria-selected=\"true\"]","ir":"[data-tab=\"grid\"]","t":"Alinear y medir","d":"Dónde va la cuadrícula en la mesa, y si la pieza se mide por su borde visible o el geométrico."},{"sel":"details:has([data-k=\"margins\"])>summary","pos":"izq","si":"[data-tab=\"grid\"][aria-selected=\"true\"]","ir":"[data-tab=\"grid\"]","t":"Márgenes","d":"El espacio que queda libre alrededor de la mesa. Ajustar a la mesa solo llena por dentro."},{"sel":"details:has([data-k=\"marks\"])>summary","pos":"izq","si":"[data-tab=\"grid\"][aria-selected=\"true\"]","ir":"[data-tab=\"grid\"]","t":"Marcas de corte","d":"Largo, grosor (siempre en puntos) y distancia. Absoluta: solo por fuera de la cuadrícula. Relativa: alrededor de cada pieza."},{"sel":"[data-k=\"ctype\"]","pos":"izq","si":"[data-tab=\"grid\"][aria-selected=\"true\"]","ir":"[data-tab=\"grid\"]","t":"Color de las marcas","d":"Valores CMYK o RGB, o elígelo con el selector de color de Illustrator."},{"sel":"details:has([data-k=\"group\"])>summary","pos":"izq","si":"[data-tab=\"grid\"][aria-selected=\"true\"]","ir":"[data-tab=\"grid\"]","t":"Agrupar","d":"Qué queda agrupado: solo las marcas, solo las piezas, todo o nada."},{"sel":":is(label,summary):has([data-k=\"turn\"])","pos":"izq","si":"[data-tab=\"grid\"][aria-selected=\"true\"]","ir":"[data-tab=\"grid\"]","t":"Girar para que quepan más","d":"Con Ajustar a la mesa, gira el diseño 90° solo cuando así caben más piezas."},{"sel":"#acts","pos":"izq","si":"[data-tab=\"grid\"][aria-selected=\"true\"]","ir":"[data-tab=\"grid\"]","t":"Crear y Ajustar a la mesa","d":"Crear hace la cuadrícula con tus filas y columnas; Ajustar a la mesa calcula cuántas caben en la mesa. Un solo Deshacer la quita entera."},{"sel":"[data-k=\"rows\"]","pos":"izq","si":"[data-tab=\"sets\"][aria-selected=\"true\"]","ir":"[data-tab=\"sets\"]","t":"Series: filas y columnas","d":"Cuántas series a lo ancho y a lo alto: 2 × 2 son 4 series. Las piezas seleccionadas se reparten entre ellas, en orden de lectura."},{"sel":"[data-k=\"piece\"]","pos":"izq","si":"[data-tab=\"sets\"][aria-selected=\"true\"]","ir":"[data-tab=\"sets\"]","t":"Tamaño y separación de piezas","d":"La medida de cada pieza por su lado mayor (0 la deja como está) y el espacio entre piezas dentro de cada serie."},{"sel":":is(label,summary):has([data-k=\"board\"])","pos":"izq","si":"[data-tab=\"sets\"][aria-selected=\"true\"]","ir":"[data-tab=\"sets\"]","t":"Una mesa por serie","d":"Cada serie va en su propia mesa, con su sangrado, la separación entre mesas y su nombre (prefijo, nombre y sufijo; $ se cambia por el número de la serie)."},{"sel":"#acts","pos":"izq","si":"[data-tab=\"sets\"][aria-selected=\"true\"]","ir":"[data-tab=\"sets\"]","t":"Crear y Alinear","d":"Crear reparte tus piezas en las series. Alinear vuelve a poner cada serie en el centro de su mesa o, si no hay mesas, en filas y columnas."},{"sel":".nine","pos":"izq","si":"[data-tab=\"rep\"][aria-selected=\"true\"]","ir":"[data-tab=\"rep\"]","t":"Punto de referencia","d":"Hacia dónde van las copias. Relativa: una tras otra, con X e Y como espacio libre entre ellas. Absoluta: X e Y medidos desde la mesa."},{"sel":"[data-k=\"copies\"]","pos":"izq","si":"[data-tab=\"rep\"][aria-selected=\"true\"]","ir":"[data-tab=\"rep\"]","t":"Número de copias","d":"Cuántas copias hacer. Con 0 el objeto solo se mueve. Aplicar a cada objeto repite cada objeto seleccionado por separado."},{"sel":":is(label,summary):has([data-k=\"ghost\"])","pos":"izq","si":"[data-tab=\"rep\"][aria-selected=\"true\"]","ir":"[data-tab=\"rep\"]","t":"Copias fantasma","d":"Copias transparentes y provisionales: se reemplazan al volver a aplicar, hasta que te guste el resultado."},{"sel":"#acts","pos":"izq","si":"[data-tab=\"rep\"][aria-selected=\"true\"]","ir":"[data-tab=\"rep\"]","t":"Aplicar y Aplicar a las copias","d":"Aplicar hace las copias con los valores actuales. Aplicar a las copias rehace las últimas copias con los valores nuevos, desde el mismo original."}],"bloqueos":[{"sel":"[data-m=\"exp\"],[data-m=\"imp\"]","m":"Esto funciona dentro de Illustrator, con tus propios archivos."}]}</script>
+  <script src="../../gridnest/demo/disenos.js"></script>
+  <script src="../../gridnest/demo/preparar.js"></script>
+  <script src="../../demo.js"></script>
+</section>
+
+<section class="seccion" id="funciones">
+  <h2>Funciones clave</h2>
+  <ol class="funciones">
+    <li><span class="func-n">01</span><h3>Cuadrículas en un clic</h3><p>Filas, columnas y separación: tu diseño repetido exacto, listo para imprimir.</p></li>
+    <li><span class="func-n">02</span><h3>Ajustar a la mesa</h3><p>Calcula cuántas piezas caben dentro de los márgenes y llena la hoja.</p></li>
+    <li><span class="func-n">03</span><h3>Girar para que quepan más</h3><p>Gira el diseño 90° solo cuando así caben más piezas.</p></li>
+    <li><span class="func-n">04</span><h3>Marcas de corte</h3><p>Alrededor de la cuadrícula o de cada pieza, con la medida, el grosor y el color que elijas.</p></li>
+    <li><span class="func-n">05</span><h3>Series numeradas</h3><p>Reparte tus piezas en series, cada una en su propia mesa con nombre.</p></li>
+    <li><span class="func-n">06</span><h3>Repetir un objeto</h3><p>Copias en cualquier dirección con la distancia que pongas, y puedes rehacer las últimas.</p></li>
+    <li><span class="func-n">07</span><h3>Unidades y cuentas</h3><p>Pulgadas, milímetros y más. Escribe sumas como 1+0.5in en cualquier casilla.</p></li>
+    <li><span class="func-n">08</span><h3>Presets</h3><p>Guarda tus valores, y expórtalos o impórtalos para usarlos en otra computadora.</p></li>
+  </ol>
+</section>
+
+<section class="seccion" id="galeria">
   <div class="titulo-fila"><h2>De un vistazo</h2><div class="flechas"><button type="button" data-paso="-1" aria-label="Anterior">←</button><button type="button" data-paso="1" aria-label="Siguiente">→</button></div></div>
   <div class="carrusel" tabindex="0">
     <figure class="foto"><a href="../../gridnest/img/es/1.png"><img src="../../gridnest/img/es/1.png" width="1360" height="800" alt="GridNest 1/5"></a></figure>
@@ -52,19 +113,93 @@
   </div>
 </section>
 
-<section class="seccion guia" id="guia">
-  <h2>Guía paso a paso</h2>
-  <div class="texto"><h2>Abrir el panel</h2><p>Reinicia Illustrator después de instalar. Abre Ventana &gt; Extensiones &gt; GridNest.</p><p>Para cambiar el idioma o la unidad, abre el menú del panel (≡, a la derecha de la pestaña GridNest) y elige «Configuración de GridNest…».</p><h2>Hacer una cuadrícula</h2><p>Selecciona tu diseño. En la pestaña Cuadrícula, pon las filas, las columnas y la separación, y pulsa Crear.</p><p>Para llenar la hoja, pulsa Ajustar a la mesa. GridNest calcula cuántas piezas caben dentro de los márgenes. Activa Marcas de corte para agregarlas.</p><figure><a href="../../gridnest/img/guia/es/1-grid.png"><img src="../../gridnest/img/guia/es/1-grid.png" width="1360" height="800" loading="lazy" alt="Pestaña Cuadrícula: separación propia, marcas por fuera o en cada pieza, estilo de las marcas, alinear y agrupar."></a></figure><p>Si activas Girar para que quepan más, GridNest gira el diseño 90° solo cuando así caben más piezas.</p><p>Con más de 500 copias, GridNest pide pulsar otra vez para confirmar. El límite es 2000. Un solo Deshacer quita toda la cuadrícula.</p><figure><a href="../../gridnest/img/guia/es/2-fit.png"><img src="../../gridnest/img/guia/es/2-fit.png" width="1360" height="800" loading="lazy" alt="Ajustar a la mesa: girar para que quepan más, márgenes, lugar para las marcas, cualquier tamaño, medir por y hasta 2000 copias."></a></figure><h2>Hacer series</h2><p>Selecciona todas las piezas. En la pestaña Series, las filas y columnas indican cuántas series salen: 2 × 2 son 4. Pulsa Crear.</p><p>Necesitas al menos un objeto por serie. Agrupa antes las partes de cada pieza.</p><p>Las piezas se numeran de izquierda a derecha y de arriba abajo. Activa Orden aleatorio para mezclarlas.</p><p>Si mueves una serie, selecciona todas las series y pulsa Alinear para centrar cada una en su mesa.</p><figure><a href="../../gridnest/img/guia/es/3-sets.png"><img src="../../gridnest/img/guia/es/3-sets.png" width="1360" height="800" loading="lazy" alt="Pestaña Series: orden de lectura o al azar, una mesa por serie, nombres automáticos, sangrado y el mismo tamaño para todas."></a></figure><h2>Repetir un objeto</h2><p>Selecciónalo. En la pestaña Repetir, elige la dirección con el punto de referencia, y pon la distancia y el número de copias. Pulsa Aplicar.</p><p>Para cambiar las últimas copias, edita los valores y pulsa Aplicar a las copias.</p><figure><a href="../../gridnest/img/guia/es/4-repeat.png"><img src="../../gridnest/img/guia/es/4-repeat.png" width="1360" height="800" loading="lazy" alt="Pestaña Repetir: ocho direcciones, separación exacta, desplazamiento X y Y, cada objeto por separado, cambiar las últimas copias y copias fantasma."></a></figure><h2>Guardar tus ajustes</h2><p>En el menú de arriba a la derecha, guarda tus valores como preset. También puedes exportar los presets a un archivo e importarlos en otra computadora.</p><h2>Atajos en las casillas</h2><p>Las flechas arriba y abajo cambian el valor. Con Mayús avanza más y con Ctrl, menos.</p><p>Pulsa Enter o haz clic en otro lado para aceptar el valor. Con Esc se cancela.</p><p>Puedes escribir cuentas y otras unidades, como 2cm+3mm. El grosor de línea siempre va en puntos.</p><p>Haz clic en el icono de una casilla para igualarla con su pareja, como filas y columnas.</p><figure><a href="../../gridnest/img/guia/es/5-workflow.png"><img src="../../gridnest/img/guia/es/5-workflow.png" width="1360" height="800" loading="lazy" alt="Trabajo diario: los colores de Illustrator, 10 unidades, cuentas, presets, igualar con un clic, y flechas y rueda del ratón."></a></figure><h2>Si algo no funciona</h2><p>No hay nada seleccionado: elige un objeto con la herramienta Selección. Si estás editando texto, termina primero.</p><p>El panel no sale en el menú: reinicia Illustrator.</p><p>¿Sigue sin funcionar? Escribe a <a href="mailto:procyonstudio0@gmail.com">procyonstudio0@gmail.com</a> con tu versión de Illustrator y una captura.</p></div>
+<section class="seccion" id="primero">
+  <h2>Tu primera hoja en 5 pasos</h2>
+  <p class="sub">Los pasos 3 a 5 los puedes seguir en la demo de arriba.</p>
+  <ol class="primero">
+    <li><h3>Abre el panel</h3><p>Abre Ventana &gt; Extensiones &gt; GridNest. Si no está, reinicia Illustrator.</p></li>
+    <li><h3>Selecciona tu diseño</h3><p>Con la herramienta Selección, elige la pieza que quieres repetir, como una tarjeta de 3.5 × 2 in.</p></li>
+    <li><h3>Pon la separación y las marcas</h3><p>En la pestaña Cuadrícula, pon la separación en 0.125 in y deja encendidas las Marcas de corte.</p></li>
+    <li><h3>Llena la hoja</h3><p>Pulsa Ajustar a la mesa. Enciende Girar para que quepan más si la pieza cabe mejor girada.</p></li>
+    <li><h3>Imprime y corta</h3><p>GridNest deja la cuadrícula y sus marcas de corte en la mesa, listas para imprimir y cortar.</p></li>
+  </ol>
 </section>
 
-<section class="seccion enlaces">
-  <a href="privacy.html">Política de privacidad</a>
-  <a href="terms.html">Términos de uso</a>
-  <a href="../../es/#plugins">Todos los plugins</a>
+<section class="seccion guia" id="guia">
+  <h2>Guía paso a paso</h2>
+  <div class="texto"><h2>Abrir el panel</h2><p>Reinicia Illustrator después de instalar. Abre Ventana &gt; Extensiones &gt; GridNest.</p><p>Para cambiar el idioma o la unidad, abre el menú del panel (≡, a la derecha de la pestaña GridNest) y elige «Configuración de GridNest…».</p><h2>Hacer una cuadrícula</h2><p>Selecciona tu diseño. En la pestaña Cuadrícula, pon las filas, las columnas y la separación, y pulsa Crear.</p><p>Para llenar la hoja, pulsa Ajustar a la mesa. GridNest calcula cuántas piezas caben dentro de los márgenes. Activa Marcas de corte para agregarlas.</p><figure><a href="../../gridnest/img/guia/es/1-grid.png"><img src="../../gridnest/img/guia/es/1-grid.png" width="1360" height="800" loading="lazy" alt="Pestaña Cuadrícula: separación propia, marcas por fuera o en cada pieza, estilo de las marcas, alinear y agrupar."></a></figure><p>Si activas Girar para que quepan más, GridNest gira el diseño 90° solo cuando así caben más piezas.</p><p>Con más de 500 copias, GridNest pide pulsar otra vez para confirmar. El límite es 2000. Un solo Deshacer quita toda la cuadrícula.</p><figure><a href="../../gridnest/img/guia/es/2-fit.png"><img src="../../gridnest/img/guia/es/2-fit.png" width="1360" height="800" loading="lazy" alt="Ajustar a la mesa: girar para que quepan más, márgenes, lugar para las marcas, cualquier tamaño, medir por y hasta 2000 copias."></a></figure><h2>Hacer series</h2><p>Selecciona todas las piezas. En la pestaña Series, las filas y columnas indican cuántas series salen: 2 × 2 son 4. Pulsa Crear.</p><p>Necesitas al menos un objeto por serie. Agrupa antes las partes de cada pieza.</p><p>Las piezas se numeran de izquierda a derecha y de arriba abajo. Activa Orden aleatorio para mezclarlas.</p><p>Si mueves una serie, selecciona todas las series y pulsa Alinear para centrar cada una en su mesa.</p><figure><a href="../../gridnest/img/guia/es/3-sets.png"><img src="../../gridnest/img/guia/es/3-sets.png" width="1360" height="800" loading="lazy" alt="Pestaña Series: orden de lectura o al azar, una mesa por serie, nombres automáticos, sangrado y el mismo tamaño para todas."></a></figure><h2>Repetir un objeto</h2><p>Selecciónalo. En la pestaña Repetir, elige la dirección con el punto de referencia, y pon la distancia y el número de copias. Pulsa Aplicar.</p><p>Para cambiar las últimas copias, edita los valores y pulsa Aplicar a las copias.</p><figure><a href="../../gridnest/img/guia/es/4-repeat.png"><img src="../../gridnest/img/guia/es/4-repeat.png" width="1360" height="800" loading="lazy" alt="Pestaña Repetir: ocho direcciones, separación exacta, desplazamiento X y Y, cada objeto por separado, cambiar las últimas copias y copias fantasma."></a></figure><h2>Guardar tus ajustes</h2><p>En el menú de arriba a la derecha, guarda tus valores como preset. También puedes exportar los presets a un archivo e importarlos en otra computadora.</p></div>
 </section>
-<script>
-(function(){var c=document.querySelector('.carrusel');document.querySelectorAll('[data-paso]').forEach(function(b){b.addEventListener('click',function(){c.scrollBy({left:c.clientWidth*0.9*b.dataset.paso,behavior:'smooth'})})})})();
-</script>
+
+<section class="seccion" id="atajos">
+  <h2>Atajos de teclado</h2>
+  <table class="atajos">
+    <thead><tr><th scope="col">Teclas</th><th scope="col">Qué hace</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>↑</kbd><span class="sep">/</span><kbd>↓</kbd></td><td>Cambia el valor de una casilla. Con Shift avanza más y con Ctrl, menos.</td></tr>
+      <tr><td><kbd>Enter</kbd></td><td>Acepta el valor. Un clic en otro lado lo acepta igual.</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Vuelve al valor anterior.</td></tr>
+      <tr><td><kbd>1+0.5in</kbd></td><td>Escribe sumas y otras unidades en cualquier casilla. El grosor de línea siempre va en puntos.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="seccion" id="problemas">
+  <h2>Si algo no funciona</h2>
+  <div class="acordeon">
+    <details><summary>No hay nada seleccionado</summary><p>Elige un objeto con la herramienta Selección. Si estás editando texto, termina primero.</p></details>
+    <details><summary>Me pide pulsar otra vez</summary><p>Con más de 500 copias, GridNest pide pulsar otra vez para confirmar. El límite es 2000.</p></details>
+    <details><summary>Series pide más piezas</summary><p>Necesitas al menos un objeto por serie: 2 × 2 series son 4 piezas. Agrupa antes las partes de cada pieza.</p></details>
+    <details><summary>Moví una serie</summary><p>Selecciona todas las series y pulsa Alinear: cada una vuelve al centro de su mesa.</p></details>
+    <details><summary>El panel no sale en el menú</summary><p>Reinicia Illustrator. GridNest funciona con Illustrator 2027.</p></details>
+  </div>
+  <p class="ayuda-fin">¿Sigue sin funcionar? Escribe a <a href="mailto:procyonstudio0@gmail.com">procyonstudio0@gmail.com</a> con tu versión de Illustrator y una captura.</p>
+</section>
+
+<section class="seccion dos-col" id="compatibilidad">
+  <div>
+    <h2>Compatibilidad</h2>
+    <dl class="compat">
+      <div><dt>Adobe Illustrator</dt><dd>2027 (versión 31)</dd></div>
+      <div><dt>Sistema</dt><dd>Windows</dd></div>
+      <div><dt>Idiomas</dt><dd>Español e inglés</dd></div>
+      <div><dt>Unidades</dt><dd>in, mm, cm, pt y más</dd></div>
+      <div><dt>Grosor de línea</dt><dd>Siempre en puntos</dd></div>
+    </dl>
+  </div>
+  <div id="novedades">
+    <h2>Novedades</h2>
+    <article class="version"><h3>1.0.0 <span>Diciembre de 2026</span></h3><ul><li>Primera versión.</li></ul></article>
+  </div>
+</section>
+
+<section class="final">
+  <span class="estrella-final"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 0 L18 10 L28 14 L18 18 L14 28 L10 18 L0 14 L10 10Z" fill="currentColor"/></svg></span>
+  <h2>¿Listo para llenar cada hoja en un clic?</h2>
+  <p class="acciones centro"><span class="boton apagado" aria-disabled="true">Pronto en Adobe Exchange</span><a class="boton secundario" href="#demo">Pruébalo aquí</a></p>
+</section>
+
+<section class="seccion" id="mas">
+  <h2>Más plugins</h2>
+  <div class="tarjetas dos">
+    <a class="tarjeta" href="../../es/pinest/" style="--acento:#9BB9E2;--acento-fuerte:#3667AF">
+      <img class="tarjeta-foto" src="../../pinest/img/es/1.png" width="1360" height="800" alt="" loading="lazy">
+      <div class="tarjeta-texto">
+        <div class="tarjeta-cabeza"><img class="icono" src="../../pinest/img/icono.png" width="52" height="52" alt=""><div><span class="programa">Photoshop</span><h3>PiNest</h3></div></div>
+        <p>Coloca tus diseños en plantillas de broches redondos, agrega el borde y exporta cada broche listo para imprimir, a tamaño real y a 300 ppp.</p>
+        <span class="mas">Ver plugin →</span>
+      </div>
+    </a>
+    <a class="tarjeta" href="../../es/sticknest/" style="--acento:#8FE3B6;--acento-fuerte:#209B60">
+      <img class="tarjeta-foto" src="../../sticknest/img/es/1.png" width="1360" height="800" alt="" loading="lazy">
+      <div class="tarjeta-texto">
+        <div class="tarjeta-cabeza"><img class="icono" src="../../sticknest/img/icono.png" width="52" height="52" alt=""><div><span class="programa">Illustrator</span><h3>StickNest</h3></div></div>
+        <p>Acomoda tus stickers PNG por su silueta real para que quepan más en cada hoja, y crea la línea de corte sola.</p>
+        <span class="mas">Ver plugin →</span>
+      </div>
+    </a>
+  </div>
+</section>
+
 </main>
 <footer class="pie"><div class="pie-dentro">
   <div class="pie-a">
@@ -77,7 +212,7 @@
     <a href="../../es/sticknest/">StickNest</a>
     <a href="../../es/#soporte">Soporte</a>
   </nav>
-  <p class="legal">© 2026 Procyon Studio. Adobe, Photoshop e Illustrator son marcas de Adobe. Procyon Studio no está afiliado a Adobe.</p>
+  <p class="legal">© 2026 Procyon Studio. Adobe, Photoshop e Illustrator son marcas de Adobe. Procyon Studio no está afiliado a Adobe. El código de esta web y de sus demos es de Procyon Studio. No se permite copiarlo ni reutilizarlo.</p>
 </div></footer>
 <script>
 document.querySelectorAll('[data-idioma]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('idioma',a.dataset.idioma)}catch(e){}})});

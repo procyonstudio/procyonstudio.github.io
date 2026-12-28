@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /*/demo/
+Sitemap: https://procyonstudio.github.io/sitemap.xml

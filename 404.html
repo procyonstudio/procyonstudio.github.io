@@ -2,37 +2,32 @@
 <html lang="en">
 <head>
 <base href="/">
+<meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Page not found | Procyon Studio</title>
+<title>Page not found · Página no encontrada | Procyon Studio</title>
 <meta name="description" content="Page not found">
 <meta name="theme-color" content="#0A1128">
-<link rel="canonical" href="https://procyonstudio.github.io/404.html">
-<link rel="alternate" hreflang="en" href="https://procyonstudio.github.io/404.html">
-<link rel="alternate" hreflang="es" href="https://procyonstudio.github.io/es/404.html">
-<meta property="og:title" content="Page not found | Procyon Studio">
+<meta property="og:title" content="Page not found · Página no encontrada | Procyon Studio">
 <meta property="og:description" content="Page not found">
 <meta property="og:image" content="https://procyonstudio.github.io/img/compartir.png">
 <link rel="icon" href="./img/simbolo.svg" type="image/svg+xml">
 <link rel="icon" href="./img/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="./img/simbolo-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap">
+<link rel="preload" href="./fuentes/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./estilo.css">
 </head>
 <body>
-<a class="saltar" href="#contenido">Skip to content</a>
 <header class="barra"><div class="barra-dentro">
   <a class="marca" href="./"><img src="./img/logo.svg" width="197" height="56" alt="Procyon Studio"></a>
   <nav>
     <a href="./#plugins">Plugins</a>
     <a href="./#soporte">Support</a>
-    <a class="idioma" href="./es/404.html" hreflang="es" lang="es" data-idioma="es">Español</a>
+    <a class="idioma" href="es/" hreflang="es" lang="es" data-idioma="es">Español</a>
   </nav>
 </div></header>
 <main id="contenido">
-<section class="seccion documento"><h1>Page not found</h1><p>This page does not exist. <a href="./">Go to the home page</a> · <a href="es/">Ir al inicio en español</a></p></section>
+<section class="seccion documento"><h1>Page not found</h1><p>This page does not exist. <a href="./">Go to the home page</a></p><h2 lang="es">Página no encontrada</h2><p lang="es">Esta página no existe. <a href="es/">Ir al inicio en español</a></p></section>
 </main>
 <footer class="pie"><div class="pie-dentro">
   <div class="pie-a">
@@ -45,7 +40,7 @@
     <a href="./sticknest/">StickNest</a>
     <a href="./#soporte">Support</a>
   </nav>
-  <p class="legal">© 2026 Procyon Studio. Adobe, Photoshop and Illustrator are trademarks of Adobe. Procyon Studio is not affiliated with Adobe.</p>
+  <p class="legal">© 2026 Procyon Studio. Adobe, Photoshop and Illustrator are trademarks of Adobe. Procyon Studio is not affiliated with Adobe. The code of this site and its demos belongs to Procyon Studio. It may not be copied or reused.</p>
 </div></footer>
 <script>
 document.querySelectorAll('[data-idioma]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('idioma',a.dataset.idioma)}catch(e){}})});

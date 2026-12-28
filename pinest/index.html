@@ -4,20 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PiNest · Print-ready button pin designs | Procyon Studio</title>
-<meta name="description" content="Place your designs on round button pin templates, add the border and export print-ready sheets in minutes.">
+<meta name="description" content="Place your designs on round button pin templates, add the border and export each pin ready to print, at real size and 300 ppi.">
 <meta name="theme-color" content="#0A1128">
 <link rel="canonical" href="https://procyonstudio.github.io/pinest/">
 <link rel="alternate" hreflang="en" href="https://procyonstudio.github.io/pinest/">
 <link rel="alternate" hreflang="es" href="https://procyonstudio.github.io/es/pinest/">
 <meta property="og:title" content="PiNest · Print-ready button pin designs | Procyon Studio">
-<meta property="og:description" content="Place your designs on round button pin templates, add the border and export print-ready sheets in minutes.">
+<meta property="og:description" content="Place your designs on round button pin templates, add the border and export each pin ready to print, at real size and 300 ppi.">
 <meta property="og:image" content="https://procyonstudio.github.io/img/compartir.png">
 <link rel="icon" href="../img/simbolo.svg" type="image/svg+xml">
 <link rel="icon" href="../img/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="../img/simbolo-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap">
+<link rel="preload" href="../fuentes/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../estilo.css">
 </head>
 <body>
@@ -31,17 +29,77 @@
   </nav>
 </div></header>
 <main id="contenido">
+<nav class="indice" aria-label="On this page"><a href="#funciones">Key features</a><a href="#galeria">At a glance</a><a href="#primero">Your first buttons in 5 steps</a><a href="#guia">Step-by-step guide</a><a href="#atajos">Keyboard shortcuts</a><a href="#problemas">Troubleshooting</a><a href="#compatibilidad">Compatibility</a></nav>
 
 <section class="cabecera">
   <img class="icono" src="../pinest/img/icono.png" width="104" height="104" alt="">
   <div>
     <h1>PiNest</h1>
-    <p class="entrada"><strong>Plugin for Adobe Photoshop.</strong> Place your designs on round button pin templates, add the border and export print-ready sheets in minutes.</p>
-    <p class="acciones"><span class="boton apagado" aria-disabled="true">Coming soon to Adobe Exchange</span><a class="boton secundario" href="#guia">Step-by-step guide</a></p>
+    <p class="entrada"><strong>Plugin for Adobe Photoshop.</strong> Place your designs on round button pin templates, add the border and export each pin ready to print, at real size and 300 ppi.</p>
+    <p class="acciones"><span class="boton apagado" aria-disabled="true">Coming soon to Adobe Exchange</span></p>
   </div>
 </section>
 
-<section class="seccion">
+<section class="seccion demo-sec" id="demo">
+  <h2>Try it here</h2>
+  <p class="sub">This is the real panel with sample buttons. Move and scale the design, try the border modes, Generate again and the finished button. Nothing is uploaded and you do not need Photoshop.</p>
+  <div class="demo">
+    <div class="demo-marco">
+    <div class="demo-ventana" data-tono="negro" style="width:1020px">
+      <div class="demo-pestana">
+        <b>PiNest</b><span class="demo-vivo">Live demo · try any control</span>
+        <span class="demo-tonos" role="group" aria-label="Interface color"><button type="button" data-tono="negro" aria-pressed="true" title="Dark" aria-label="Dark"></button><button type="button" data-tono="gris-oscuro" aria-pressed="false" title="Medium dark" aria-label="Medium dark"></button><button type="button" data-tono="gris-claro" aria-pressed="false" title="Medium light" aria-label="Medium light"></button><button type="button" data-tono="casi-blanco" aria-pressed="false" title="Light" aria-label="Light"></button></span>
+        <button type="button" class="demo-boton" data-accion="numeros" aria-pressed="false">Hide numbers</button>
+        <button type="button" class="demo-boton" data-accion="reiniciar" title="Clears the sheet and keeps the sticker list">Reset demo</button>
+        <button type="button" class="demo-nat" aria-label="Panel menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><div class="demo-menu" hidden><button type="button">PiNest settings…</button></div>
+      </div>
+      <div class="demo-cuerpo">
+      <iframe title="PiNest panel, live demo" data-src="../pinest/demo/panel.html" style="height:780px"></iframe></div>
+      <p class="demo-carga">Loading the panel…</p>
+    </div>
+    </div>
+    <p class="demo-pie">Click a number in the demo, or below, to see what each control does.</p>
+    <figure class="demo-foto"><img src="../pinest/img/en/1.png" width="1360" height="800" alt="PiNest" loading="lazy"><figcaption>The live demo needs a wider screen. Open this page on a computer to try it.</figcaption></figure>
+  </div>
+  <ol class="leyenda" aria-label="Controls of the demo">
+    <li><button type="button" data-n="1" aria-pressed="false"><span class="num">1</span><span><strong>Preset</strong>The inner circle (the face of the button) and the outer circle (where you cut the paper). Large is 57 / 70 mm; + makes your own.</span></button></li>
+    <li><button type="button" data-n="2" aria-pressed="false"><span class="num">2</span><span><strong>Images</strong>Each file is a button. The list shows what each one is missing, such as filling the border or low resolution.</span></button></li>
+    <li><button type="button" data-n="3" aria-pressed="false"><span class="num">3</span><span><strong>Add designs</strong>PNG or JPG files, or a whole folder. You can also drag them onto the panel.</span></button></li>
+    <li><button type="button" data-n="4" aria-pressed="false"><span class="num">4</span><span><strong>Duplicate</strong>Copies the chosen designs with their settings, to try another version of the same button.</span></button></li>
+    <li><button type="button" data-n="5" aria-pressed="false"><span class="num">5</span><span><strong>Preview</strong>Drag the design to move it and a corner to scale it. With Shift it moves at 45° or 90°.</span></button></li>
+    <li><button type="button" data-n="6" aria-pressed="false"><span class="num">6</span><span><strong>Center and fit</strong>Centers the design or fits it to the inner or the outer circle.</span></button></li>
+    <li><button type="button" data-n="7" aria-pressed="false"><span class="num">7</span><span><strong>Hide the frame</strong>Hides the rectangle and the handles to see the design clean.</span></button></li>
+    <li><button type="button" data-n="8" aria-pressed="false"><span class="num">8</span><span><strong>Finished button</strong>Shows the button as it will look once pressed, only the inner circle.</span></button></li>
+    <li><button type="button" data-n="9" aria-pressed="false"><span class="num">9</span><span><strong>Position</strong>Exact horizontal, vertical, size and rotation. Type sums and other units, such as 50+7mm.</span></button></li>
+    <li><button type="button" data-n="10" aria-pressed="false"><span class="num">10</span><span><strong>Border fill</strong>Automatic uses the color of the edge, Color one you choose, Content-aware continues the design with Photoshop, and Generative uses Adobe Firefly.</span></button></li>
+    <li><button type="button" data-n="11" aria-pressed="false"><span class="num">11</span><span><strong>Border color</strong>Choose the color, or click the design to take one. The eyedropper takes it directly.</span></button></li>
+    <li><button type="button" data-n="12" aria-pressed="false"><span class="num">12</span><span><strong>Generate</strong>With Generative it says Generate with AI the first time; once the border is made, Generate again makes another version. Ctrl + Z goes back to the previous one.</span></button></li>
+    <li><button type="button" data-n="13" aria-pressed="false"><span class="num">13</span><span><strong>Fill the pending ones</strong>Fills, one after another, every design that is still missing its border.</span></button></li>
+    <li><button type="button" data-n="14" aria-pressed="false"><span class="num">14</span><span><strong>Format</strong>PNG or JPG, at the real size of the outer circle and 300 ppi.</span></button></li>
+    <li><button type="button" data-n="15" aria-pressed="false"><span class="num">15</span><span><strong>Export</strong>Saves every design as a numbered file, with the cut line if you want it, ready to print.</span></button></li>
+    <li><button type="button" data-n="16" aria-pressed="false"><span class="num">16</span><span><strong>Clear all</strong>Removes every design to start another project. Your presets and your original files are not deleted.</span></button></li>
+  </ol>
+  <script type="application/json" id="demo-datos">{"ancho":1020,"alto":780,"minimo":0.6,"flexible":760,"altoMin":665,"margen":0,"clave":"pinnest.","pista":"Click a number in the demo, or below, to see what each control does.","textos":{"ocultar":"Hide numbers","mostrar":"Show numbers","de":"{0} of {1}"},"marcas":[{"sel":"#preset","pos":"izq","t":"Preset","d":"The inner circle (the face of the button) and the outer circle (where you cut the paper). Large is 57 / 70 mm; + makes your own."},{"sel":"#list","pos":"izq","t":"Images","d":"Each file is a button. The list shows what each one is missing, such as filling the border or low resolution."},{"sel":"#add","pos":"abajo","t":"Add designs","d":"PNG or JPG files, or a whole folder. You can also drag them onto the panel."},{"sel":"#dup","pos":"abajo","t":"Duplicate","d":"Copies the chosen designs with their settings, to try another version of the same button."},{"sel":"#cv","pos":"izq","t":"Preview","d":"Drag the design to move it and a corner to scale it. With Shift it moves at 45° or 90°."},{"sel":"#fit","pos":"arriba","t":"Center and fit","d":"Centers the design or fits it to the inner or the outer circle."},{"sel":"#eye","pos":"arriba","t":"Hide the frame","d":"Hides the rectangle and the handles to see the design clean."},{"sel":"#done","pos":"arriba","t":"Finished button","d":"Shows the button as it will look once pressed, only the inner circle."},{"sel":"#dpos","pos":"izq","t":"Position","d":"Exact horizontal, vertical, size and rotation. Type sums and other units, such as 50+7mm."},{"sel":"#seg","pos":"izq","t":"Border fill","d":"Automatic uses the color of the edge, Color one you choose, Content-aware continues the design with Photoshop, and Generative uses Adobe Firefly."},{"sel":"#color","pos":"abajo","t":"Border color","d":"Choose the color, or click the design to take one. The eyedropper takes it directly."},{"sel":"#gen","pos":"izq","t":"Generate","d":"With Generative it says Generate with AI the first time; once the border is made, Generate again makes another version. Ctrl + Z goes back to the previous one."},{"sel":"#fillall","pos":"izq","t":"Fill the pending ones","d":"Fills, one after another, every design that is still missing its border."},{"sel":"#fmt","pos":"izq","t":"Format","d":"PNG or JPG, at the real size of the outer circle and 300 ppi."},{"sel":"#expall","pos":"arriba","t":"Export","d":"Saves every design as a numbered file, with the cut line if you want it, ready to print."},{"sel":"#clear","pos":"abajo","t":"Clear all","d":"Removes every design to start another project. Your presets and your original files are not deleted."}],"bloqueos":[{"sel":"#add,#start,#bdir","m":"In Photoshop this adds your own designs."},{"sel":"#exp1,#expall","m":"In Photoshop this saves each button at 300 ppi, ready to print."},{"sel":"#save,#open,#rec,#pexp,#pimp","m":"This works inside Photoshop, with your own files."}]}</script>
+
+  <script src="../pinest/demo/preparar.js"></script>
+  <script src="../demo.js"></script>
+</section>
+
+<section class="seccion" id="funciones">
+  <h2>Key features</h2>
+  <ol class="funciones">
+    <li><span class="func-n">01</span><h3>One file, one button</h3><p>Add your PNG or JPG designs, or a whole folder. Each one becomes a button.</p></li>
+    <li><span class="func-n">02</span><h3>Any button size</h3><p>Large comes at 57 / 70 mm, and you can make presets for any machine.</p></li>
+    <li><span class="func-n">03</span><h3>Place it by hand</h3><p>Drag, scale and rotate the design, or type exact values.</p></li>
+    <li><span class="func-n">04</span><h3>Automatic border</h3><p>Fills the border with the color of the edge of your design.</p></li>
+    <li><span class="func-n">05</span><h3>Content-aware</h3><p>Photoshop continues your design into the border, without copying letters.</p></li>
+    <li><span class="func-n">06</span><h3>Generative Fill</h3><p>Adobe Firefly invents the border for you, with several versions to choose from.</p></li>
+    <li><span class="func-n">07</span><h3>Ready to print</h3><p>Exports every button at its real size and 300 ppi, numbered and with the cut line.</p></li>
+    <li><span class="func-n">08</span><h3>Your work is safe</h3><p>It saves itself. Ctrl + Z undoes, and you can recover the last job.</p></li>
+  </ol>
+</section>
+
+<section class="seccion" id="galeria">
   <div class="titulo-fila"><h2>At a glance</h2><div class="flechas"><button type="button" data-paso="-1" aria-label="Previous">←</button><button type="button" data-paso="1" aria-label="Next">→</button></div></div>
   <div class="carrusel" tabindex="0">
     <figure class="foto"><a href="../pinest/img/en/1.png"><img src="../pinest/img/en/1.png" width="1360" height="800" alt="PiNest 1/5"></a></figure>
@@ -52,19 +110,99 @@
   </div>
 </section>
 
-<section class="seccion guia" id="guia">
-  <h2>Step-by-step guide</h2>
-  <div class="texto"><h2>Open the panel</h2><p>Restart Photoshop after installing. Open Window &gt; Extensions (Legacy) &gt; PiNest.</p><p>To change the language, the unit or the cut line, open the ≡ menu of the panel (at the top right of its tab, like in any Photoshop panel) and choose PiNest settings…. In this help, ≡ means that settings menu.</p><h2>Inner circle, outer circle and presets</h2><p>Every button has two circles. The inner circle is the face that shows on the pin. The outer circle is where you cut the paper: the part between both circles wraps under the pin when you press it.</p><p>PiNest comes with the Large preset, 57 / 70 mm, but it is not limited to one size. Click + next to Preset to create your own for any button size, with the inner and outer circles that your button press needs. Your presets can be edited, deleted, exported and imported from ≡.</p><h2>Add your designs</h2><p>Click the image icon under the list and choose your PNG or JPG files, or the folder icon to add every PNG and JPG in a folder. Each file is one button. You can also drag files onto the panel.</p><p>The other icons under the list duplicate the selected designs, to try another version of the same button, and clear everything to start a new project.</p><p>The list shows each design and what it still needs, such as a border fill or a warning for low resolution.</p><figure><a href="../pinest/img/guia/en/1-add.png"><img src="../pinest/img/guia/en/1-add.png" width="1360" height="800" loading="lazy" alt="Add and choose: add images, one pin per file, select several, remove and undo, button presets and quality warning."></a></figure><h2>Place a design</h2><p>Drag it in the preview, or use the arrow keys. Hold Shift to move at 45° or 90°. Drag a corner to scale it.</p><p>The buttons under the preview center the design or fit it to the inner or outer circle. The eye hides the box and handles; the last button shows the finished button.</p><figure><a href="../pinest/img/guia/en/2-place.png"><img src="../pinest/img/guia/en/2-place.png" width="1360" height="800" loading="lazy" alt="Place each design: move, scale, rotate, fit to the inner or outer circle, exact values and the finished pin view."></a></figure><h2>Fill the border</h2><p>The border is the part between the two circles that wraps under the button. Choose how with the four icons: Automatic (wand) uses the edge color of your design, Color (bucket) a color you choose, Content-Aware Fill (patch) continues the design with Photoshop, and Generative Fill (sparkles) uses Adobe Firefly, needs internet and, depending on your Adobe plan, may use generative credits. The line below shows with a small icon what each design is using.</p><p>To change the color, click the color square. While that window is open, click the design to pick a color from it, then click OK. The eyedropper icon picks it directly.</p><p>To fill every design that still needs it, click the Fill … pending button.</p><figure><a href="../pinest/img/guia/en/3-border.png"><img src="../pinest/img/guia/en/3-border.png" width="1360" height="800" loading="lazy" alt="Fill the border: automatic color, color and eyedropper, Content-Aware Fill, Generative Fill with Adobe Firefly and fill all pending."></a></figure><h2>Export</h2><p>Click Export all, type a name and choose a folder. Each design is saved as one file at the real size of the outer circle, at 300 ppi, numbered after the name. With the Large preset that is 70 mm (827 × 827 px); with your own presets, the size you set.</p><p>To change the button size, create a preset with the + next to Preset.</p><figure><a href="../pinest/img/guia/en/4-export.png"><img src="../pinest/img/guia/en/4-export.png" width="1360" height="800" loading="lazy" alt="Export: one file per pin at the size of the outer circle and 300 ppi, export all, selected, PNG or JPG, cut line, then print, cut and press."></a></figure><h2>Undo and recover</h2><p>Press Ctrl+Z to undo a change, even a design you removed by mistake.</p><p>Your work is saved as you go. If you minimize the panel it stays as it was; if Photoshop closes, open ≡ › Recover last work. You can also save a project with ≡ › Save work… and open it later.</p><figure><a href="../pinest/img/guia/en/5-everyday.png"><img src="../pinest/img/guia/en/5-everyday.png" width="1360" height="800" loading="lazy" alt="Everyday work: saved as you go, projects, units, shade between circles, four interface colors, English and Spanish."></a></figure><h2>If something does not work</h2><p>The panel is not in the menu: restart Photoshop.</p><p>A document named PiNest appeared: PiNest keeps it open while you work so Photoshop does not switch to its Home screen. It closes after exporting, and you can close it at any time.</p><p>Still stuck? Write to <a href="mailto:procyonstudio0@gmail.com">procyonstudio0@gmail.com</a> with your Photoshop version and a screenshot.</p></div>
+<section class="seccion" id="primero">
+  <h2>Your first buttons in 5 steps</h2>
+  <p class="sub">You can follow steps 3 and 4 in the demo above.</p>
+  <ol class="primero">
+    <li><h3>Open the panel</h3><p>Open Window &gt; Extensions (Legacy) &gt; PiNest. If it is not there, restart Photoshop.</p></li>
+    <li><h3>Add your designs</h3><p>Click the image icon under the list and choose your PNG or JPG files. The Large preset is 57 / 70 mm.</p></li>
+    <li><h3>Place each design</h3><p>Drag it in the preview, or use the buttons below it to center it or fit it to a circle.</p></li>
+    <li><h3>Fill the border</h3><p>Choose Automatic, Color, Content-aware or Generative. Click Fill pending to do them all.</p></li>
+    <li><h3>Export and print</h3><p>Click Export all, type a name and choose a folder. Each button is saved at 300 ppi.</p></li>
+  </ol>
 </section>
 
-<section class="seccion enlaces">
-  <a href="privacy.html">Privacy policy</a>
-  <a href="terms.html">Terms of use</a>
-  <a href="../#plugins">All plugins</a>
+<section class="seccion guia" id="guia">
+  <h2>Step-by-step guide</h2>
+  <div class="texto"><h2>Open the panel</h2><p>Restart Photoshop after installing. Open Window &gt; Extensions (Legacy) &gt; PiNest.</p><p>To change the language, the unit or the cut line, open the ≡ menu of the panel (at the top right of its tab, like in any Photoshop panel) and choose PiNest settings…. In this help, ≡ means that settings menu.</p><h2>Inner circle, outer circle and presets</h2><p>Every button has two circles. The inner circle is the face that shows on the pin. The outer circle is where you cut the paper: the part between both circles wraps under the pin when you press it.</p><p>PiNest comes with the Large preset, 57 / 70 mm, but it is not limited to one size. Click + next to Preset to create your own for any button size, with the inner and outer circles that your button press needs. Your presets can be edited, deleted, exported and imported from ≡.</p><h2>Add your designs</h2><p>Click the image icon under the list and choose your PNG or JPG files, or the folder icon to add every PNG and JPG in a folder. Each file is one button. You can also drag files onto the panel.</p><p>The other icons under the list duplicate the selected designs, to try another version of the same button, and clear everything to start a new project.</p><p>The list shows each design and what it still needs, such as a border fill or a warning for low resolution.</p><figure><a href="../pinest/img/guia/en/1-add.png"><img src="../pinest/img/guia/en/1-add.png" width="1360" height="800" loading="lazy" alt="Add and choose: add images, one pin per file, select several, remove and undo, button presets and quality warning."></a></figure><h2>Place a design</h2><p>Drag it in the preview, or use the arrow keys. Hold Shift to move at 45° or 90°. Drag a corner to scale it.</p><p>The buttons under the preview center the design or fit it to the inner or outer circle. The eye hides the box and handles; the last button shows the finished button.</p><figure><a href="../pinest/img/guia/en/2-place.png"><img src="../pinest/img/guia/en/2-place.png" width="1360" height="800" loading="lazy" alt="Place each design: move, scale, rotate, fit to the inner or outer circle, exact values and the finished pin view."></a></figure><h2>Fill the border</h2><p>The border is the part between the two circles that wraps under the button. Choose how with the four icons: Automatic (wand) uses the edge color of your design, Color (bucket) a color you choose, Content-Aware Fill (patch) continues the design with Photoshop, and Generative Fill (sparkles) uses Adobe Firefly, needs internet and, depending on your Adobe plan, may use generative credits. The line below shows with a small icon what each design is using.</p><p>To change the color, click the color square. While that window is open, click the design to pick a color from it, then click OK. The eyedropper icon picks it directly.</p><p>To fill every design that still needs it, click the Fill … pending button.</p><figure><a href="../pinest/img/guia/en/3-border.png"><img src="../pinest/img/guia/en/3-border.png" width="1360" height="800" loading="lazy" alt="Fill the border: automatic color, color and eyedropper, Content-Aware Fill, Generative Fill with Adobe Firefly and fill all pending."></a></figure><h2>Export</h2><p>Click Export all, type a name and choose a folder. Each design is saved as one file at the real size of the outer circle, at 300 ppi, numbered after the name. With the Large preset that is 70 mm (827 × 827 px); with your own presets, the size you set.</p><p>To change the button size, create a preset with the + next to Preset.</p><figure><a href="../pinest/img/guia/en/4-export.png"><img src="../pinest/img/guia/en/4-export.png" width="1360" height="800" loading="lazy" alt="Export: one file per pin at the size of the outer circle and 300 ppi, export all, selected, PNG or JPG, cut line, then print, cut and press."></a></figure><h2>Undo and recover</h2><p>Press Ctrl+Z to undo a change, even a design you removed by mistake.</p><p>Your work is saved as you go. If you minimize the panel it stays as it was; if Photoshop closes, open ≡ › Recover last work. You can also save a project with ≡ › Save work… and open it later.</p><figure><a href="../pinest/img/guia/en/5-everyday.png"><img src="../pinest/img/guia/en/5-everyday.png" width="1360" height="800" loading="lazy" alt="Everyday work: saved as you go, projects, units, shade between circles, four interface colors, English and Spanish."></a></figure></div>
 </section>
-<script>
-(function(){var c=document.querySelector('.carrusel');document.querySelectorAll('[data-paso]').forEach(function(b){b.addEventListener('click',function(){c.scrollBy({left:c.clientWidth*0.9*b.dataset.paso,behavior:'smooth'})})})})();
-</script>
+
+<section class="seccion" id="atajos">
+  <h2>Keyboard shortcuts</h2>
+  <table class="atajos">
+    <thead><tr><th scope="col">Keys</th><th scope="col">What it does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>←</kbd><span class="sep">/</span><kbd>→</kbd><span class="sep">/</span><kbd>↑</kbd><span class="sep">/</span><kbd>↓</kbd></td><td>In the preview, move the design. Hold Shift for bigger steps.</td></tr>
+      <tr><td><kbd>↑</kbd><span class="sep">/</span><kbd>↓</kbd></td><td>In the list, go to the previous or next design. With Shift, choose several.</td></tr>
+      <tr><td><kbd>Page Up</kbd><span class="sep">/</span><kbd>Page Down</kbd></td><td>Go to the previous or next design.</td></tr>
+      <tr><td><kbd>Shift</kbd><span class="sep">+</span><kbd>click</kbd><span class="sep">/</span><kbd>Ctrl</kbd><span class="sep">+</span><kbd>click</kbd></td><td>Choose several designs in the list: Shift picks a range and Ctrl adds or removes one.</td></tr>
+      <tr><td><kbd>Alt</kbd><span class="sep">+</span><kbd>↑</kbd><span class="sep">/</span><kbd>↓</kbd></td><td>Move the chosen design up or down in the list. You can also drag it.</td></tr>
+      <tr><td><kbd>Ctrl</kbd><span class="sep">+</span><kbd>A</kbd></td><td>Choose all the designs.</td></tr>
+      <tr><td><kbd>Ctrl</kbd><span class="sep">+</span><kbd>Z</kbd></td><td>Undo a change, even a design you removed by mistake.</td></tr>
+      <tr><td><kbd>Delete</kbd></td><td>Remove the chosen designs from the list. Your files are not deleted.</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Close a menu or the color picker.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="seccion" id="problemas">
+  <h2>Troubleshooting</h2>
+  <div class="acordeon">
+    <details><summary>The panel is not in the menu</summary><p>Restart Photoshop. PiNest is in Window &gt; Extensions (Legacy).</p></details>
+    <details><summary>A document called PiNest appeared</summary><p>PiNest keeps it open while you work so Photoshop does not go back to its home screen. It closes when you export, and you can close it any time.</p></details>
+    <details><summary>Generative Fill does not work</summary><p>It needs internet and depends on your Adobe plan and generative credits. Check that it is active in Edit &gt; Generative Fill.</p></details>
+    <details><summary>The fill disappeared when I moved the design</summary><p>Each fill is made for one position. Undo to go back to it, or fill again.</p></details>
+    <details><summary>I closed Photoshop without saving</summary><p>Open ≡ › Recover last job. Your work saves itself.</p></details>
+  </div>
+  <p class="ayuda-fin">Still stuck? Write to <a href="mailto:procyonstudio0@gmail.com">procyonstudio0@gmail.com</a> with your Photoshop version and a screenshot.</p>
+</section>
+
+<section class="seccion dos-col" id="compatibilidad">
+  <div>
+    <h2>Compatibility</h2>
+    <dl class="compat">
+      <div><dt>Adobe Photoshop</dt><dd>2027</dd></div>
+      <div><dt>System</dt><dd>Windows</dd></div>
+      <div><dt>Languages</dt><dd>English and Spanish</dd></div>
+      <div><dt>Files</dt><dd>PNG and JPG</dd></div>
+      <div><dt>Export</dt><dd>PNG or JPG at 300 ppi</dd></div>
+      <div><dt>Generative Fill</dt><dd>Needs internet and credits</dd></div>
+    </dl>
+  </div>
+  <div id="novedades">
+    <h2>Release notes</h2>
+    <article class="version"><h3>1.0.0 <span>December 2026</span></h3><ul><li>First release.</li></ul></article>
+  </div>
+</section>
+
+<section class="final">
+  <span class="estrella-final"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 0 L18 10 L28 14 L18 18 L14 28 L10 18 L0 14 L10 10Z" fill="currentColor"/></svg></span>
+  <h2>Ready to make your next batch of buttons?</h2>
+  <p class="acciones centro"><span class="boton apagado" aria-disabled="true">Coming soon to Adobe Exchange</span><a class="boton secundario" href="#demo">Try it here</a></p>
+</section>
+
+<section class="seccion" id="mas">
+  <h2>More plugins</h2>
+  <div class="tarjetas dos">
+    <a class="tarjeta" href="../gridnest/" style="--acento:#FFBE80;--acento-fuerte:#F39034">
+      <img class="tarjeta-foto" src="../gridnest/img/en/1.png" width="1360" height="800" alt="" loading="lazy">
+      <div class="tarjeta-texto">
+        <div class="tarjeta-cabeza"><img class="icono" src="../gridnest/img/icono.png" width="52" height="52" alt=""><div><span class="programa">Illustrator</span><h3>GridNest</h3></div></div>
+        <p>Repeat your designs in perfect grids on the sheet, with crop marks and numbered sets, ready to print and cut.</p>
+        <span class="mas">View plugin →</span>
+      </div>
+    </a>
+    <a class="tarjeta" href="../sticknest/" style="--acento:#8FE3B6;--acento-fuerte:#209B60">
+      <img class="tarjeta-foto" src="../sticknest/img/en/1.png" width="1360" height="800" alt="" loading="lazy">
+      <div class="tarjeta-texto">
+        <div class="tarjeta-cabeza"><img class="icono" src="../sticknest/img/icono.png" width="52" height="52" alt=""><div><span class="programa">Illustrator</span><h3>StickNest</h3></div></div>
+        <p>Nest your PNG stickers by their real outline to fit more on every sheet, and create the cut line automatically.</p>
+        <span class="mas">View plugin →</span>
+      </div>
+    </a>
+  </div>
+</section>
+
 </main>
 <footer class="pie"><div class="pie-dentro">
   <div class="pie-a">
@@ -77,7 +215,7 @@
     <a href="../sticknest/">StickNest</a>
     <a href="../#soporte">Support</a>
   </nav>
-  <p class="legal">© 2026 Procyon Studio. Adobe, Photoshop and Illustrator are trademarks of Adobe. Procyon Studio is not affiliated with Adobe.</p>
+  <p class="legal">© 2026 Procyon Studio. Adobe, Photoshop and Illustrator are trademarks of Adobe. Procyon Studio is not affiliated with Adobe. The code of this site and its demos belongs to Procyon Studio. It may not be copied or reused.</p>
 </div></footer>
 <script>
 document.querySelectorAll('[data-idioma]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('idioma',a.dataset.idioma)}catch(e){}})});

@@ -4,20 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PiNest · Broches listos para imprimir | Procyon Studio</title>
-<meta name="description" content="Coloca tus diseños en plantillas de broches redondos, agrega el borde y exporta hojas listas para imprimir en minutos.">
+<meta name="description" content="Coloca tus diseños en plantillas de broches redondos, agrega el borde y exporta cada broche listo para imprimir, a tamaño real y a 300 ppp.">
 <meta name="theme-color" content="#0A1128">
 <link rel="canonical" href="https://procyonstudio.github.io/es/pinest/">
 <link rel="alternate" hreflang="es" href="https://procyonstudio.github.io/es/pinest/">
 <link rel="alternate" hreflang="en" href="https://procyonstudio.github.io/pinest/">
 <meta property="og:title" content="PiNest · Broches listos para imprimir | Procyon Studio">
-<meta property="og:description" content="Coloca tus diseños en plantillas de broches redondos, agrega el borde y exporta hojas listas para imprimir en minutos.">
+<meta property="og:description" content="Coloca tus diseños en plantillas de broches redondos, agrega el borde y exporta cada broche listo para imprimir, a tamaño real y a 300 ppp.">
 <meta property="og:image" content="https://procyonstudio.github.io/img/compartir.png">
 <link rel="icon" href="../../img/simbolo.svg" type="image/svg+xml">
 <link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="../../img/simbolo-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap">
+<link rel="preload" href="../../fuentes/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../estilo.css">
 </head>
 <body>
@@ -31,17 +29,77 @@
   </nav>
 </div></header>
 <main id="contenido">
+<nav class="indice" aria-label="En esta página"><a href="#funciones">Funciones clave</a><a href="#galeria">De un vistazo</a><a href="#primero">Tus primeros broches en 5 pasos</a><a href="#guia">Guía paso a paso</a><a href="#atajos">Atajos de teclado</a><a href="#problemas">Si algo no funciona</a><a href="#compatibilidad">Compatibilidad</a></nav>
 
 <section class="cabecera">
   <img class="icono" src="../../pinest/img/icono.png" width="104" height="104" alt="">
   <div>
     <h1>PiNest</h1>
-    <p class="entrada"><strong>Plugin para Adobe Photoshop.</strong> Coloca tus diseños en plantillas de broches redondos, agrega el borde y exporta hojas listas para imprimir en minutos.</p>
-    <p class="acciones"><span class="boton apagado" aria-disabled="true">Pronto en Adobe Exchange</span><a class="boton secundario" href="#guia">Guía paso a paso</a></p>
+    <p class="entrada"><strong>Plugin para Adobe Photoshop.</strong> Coloca tus diseños en plantillas de broches redondos, agrega el borde y exporta cada broche listo para imprimir, a tamaño real y a 300 ppp.</p>
+    <p class="acciones"><span class="boton apagado" aria-disabled="true">Pronto en Adobe Exchange</span></p>
   </div>
 </section>
 
-<section class="seccion">
+<section class="seccion demo-sec" id="demo">
+  <h2>Pruébalo aquí</h2>
+  <p class="sub">Es el panel real con broches de ejemplo. Mueve y escala el diseño, prueba los modos del borde, Volver a generar y el broche terminado. No se sube nada y no necesitas Photoshop.</p>
+  <div class="demo">
+    <div class="demo-marco">
+    <div class="demo-ventana" data-tono="negro" style="width:1020px">
+      <div class="demo-pestana">
+        <b>PiNest</b><span class="demo-vivo">Demo en vivo · prueba cualquier control</span>
+        <span class="demo-tonos" role="group" aria-label="Color de la interfaz"><button type="button" data-tono="negro" aria-pressed="true" title="Negro" aria-label="Negro"></button><button type="button" data-tono="gris-oscuro" aria-pressed="false" title="Gris oscuro" aria-label="Gris oscuro"></button><button type="button" data-tono="gris-claro" aria-pressed="false" title="Gris claro" aria-label="Gris claro"></button><button type="button" data-tono="casi-blanco" aria-pressed="false" title="Casi blanco" aria-label="Casi blanco"></button></span>
+        <button type="button" class="demo-boton" data-accion="numeros" aria-pressed="false">Ocultar números</button>
+        <button type="button" class="demo-boton" data-accion="reiniciar" title="Vacía la hoja y conserva la lista de stickers">Reiniciar demo</button>
+        <button type="button" class="demo-nat" aria-label="Menú del panel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><div class="demo-menu" hidden><button type="button">Configuración de PiNest…</button></div>
+      </div>
+      <div class="demo-cuerpo">
+      <iframe title="Panel de PiNest, demo en vivo" data-src="../../pinest/demo/panel.html" style="height:780px"></iframe></div>
+      <p class="demo-carga">Cargando el panel…</p>
+    </div>
+    </div>
+    <p class="demo-pie">Toca un número en la demo, o aquí abajo, para ver qué hace cada control.</p>
+    <figure class="demo-foto"><img src="../../pinest/img/es/1.png" width="1360" height="800" alt="PiNest" loading="lazy"><figcaption>La demo en vivo necesita una pantalla más ancha. Abre esta página en una computadora para probarla.</figcaption></figure>
+  </div>
+  <ol class="leyenda" aria-label="Controles de la demo">
+    <li><button type="button" data-n="1" aria-pressed="false"><span class="num">1</span><span><strong>Preset</strong>El círculo interior (la cara del broche) y el exterior (donde recortas el papel). Grande es 57 / 70 mm; con + haces los tuyos.</span></button></li>
+    <li><button type="button" data-n="2" aria-pressed="false"><span class="num">2</span><span><strong>Imágenes</strong>Cada archivo es un broche. La lista muestra lo que le falta a cada uno, como rellenar el borde o poca resolución.</span></button></li>
+    <li><button type="button" data-n="3" aria-pressed="false"><span class="num">3</span><span><strong>Agregar diseños</strong>Archivos PNG o JPG, o una carpeta entera. También puedes arrastrarlos al panel.</span></button></li>
+    <li><button type="button" data-n="4" aria-pressed="false"><span class="num">4</span><span><strong>Duplicar</strong>Copia los diseños elegidos con sus ajustes, para probar otra versión del mismo broche.</span></button></li>
+    <li><button type="button" data-n="5" aria-pressed="false"><span class="num">5</span><span><strong>Vista previa</strong>Arrastra el diseño para moverlo y una esquina para escalarlo. Con Shift se mueve a 45° o 90°.</span></button></li>
+    <li><button type="button" data-n="6" aria-pressed="false"><span class="num">6</span><span><strong>Centrar y ajustar</strong>Centra el diseño o lo ajusta al círculo interior o al exterior.</span></button></li>
+    <li><button type="button" data-n="7" aria-pressed="false"><span class="num">7</span><span><strong>Ocultar el marco</strong>Oculta el rectángulo y los manejadores para ver el diseño limpio.</span></button></li>
+    <li><button type="button" data-n="8" aria-pressed="false"><span class="num">8</span><span><strong>Broche terminado</strong>Muestra el broche como quedará prensado, solo el círculo interior.</span></button></li>
+    <li><button type="button" data-n="9" aria-pressed="false"><span class="num">9</span><span><strong>Posición</strong>Horizontal, vertical, tamaño y giro exactos. Puedes escribir cuentas y otras unidades, como 50+7mm.</span></button></li>
+    <li><button type="button" data-n="10" aria-pressed="false"><span class="num">10</span><span><strong>Relleno del borde</strong>Automático usa el color de la orilla, Color uno que elijas, Según el contenido continúa el diseño con Photoshop, y Generativo usa Adobe Firefly.</span></button></li>
+    <li><button type="button" data-n="11" aria-pressed="false"><span class="num">11</span><span><strong>Color del borde</strong>Elige el color, o haz clic en el diseño para tomarlo. El cuentagotas lo toma directamente.</span></button></li>
+    <li><button type="button" data-n="12" aria-pressed="false"><span class="num">12</span><span><strong>Generar</strong>Con Generativo dice Generar con IA la primera vez; cuando el borde ya está hecho, Volver a generar hace otra versión. Ctrl + Z vuelve a la anterior.</span></button></li>
+    <li><button type="button" data-n="13" aria-pressed="false"><span class="num">13</span><span><strong>Rellenar pendientes</strong>Rellena, uno tras otro, todos los diseños a los que aún les falta el borde.</span></button></li>
+    <li><button type="button" data-n="14" aria-pressed="false"><span class="num">14</span><span><strong>Formato</strong>PNG o JPG, al tamaño real del círculo exterior y a 300 ppp.</span></button></li>
+    <li><button type="button" data-n="15" aria-pressed="false"><span class="num">15</span><span><strong>Exportar</strong>Guarda cada diseño como un archivo numerado, con la línea de corte si la quieres, listo para imprimir.</span></button></li>
+    <li><button type="button" data-n="16" aria-pressed="false"><span class="num">16</span><span><strong>Limpiar todo</strong>Quita todos los diseños para empezar otro proyecto. Tus presets y tus archivos originales no se borran.</span></button></li>
+  </ol>
+  <script type="application/json" id="demo-datos">{"ancho":1020,"alto":780,"minimo":0.6,"flexible":760,"altoMin":665,"margen":0,"clave":"pinnest.","pista":"Toca un número en la demo, o aquí abajo, para ver qué hace cada control.","textos":{"ocultar":"Ocultar números","mostrar":"Mostrar números","de":"{0} de {1}"},"marcas":[{"sel":"#preset","pos":"izq","t":"Preset","d":"El círculo interior (la cara del broche) y el exterior (donde recortas el papel). Grande es 57 / 70 mm; con + haces los tuyos."},{"sel":"#list","pos":"izq","t":"Imágenes","d":"Cada archivo es un broche. La lista muestra lo que le falta a cada uno, como rellenar el borde o poca resolución."},{"sel":"#add","pos":"abajo","t":"Agregar diseños","d":"Archivos PNG o JPG, o una carpeta entera. También puedes arrastrarlos al panel."},{"sel":"#dup","pos":"abajo","t":"Duplicar","d":"Copia los diseños elegidos con sus ajustes, para probar otra versión del mismo broche."},{"sel":"#cv","pos":"izq","t":"Vista previa","d":"Arrastra el diseño para moverlo y una esquina para escalarlo. Con Shift se mueve a 45° o 90°."},{"sel":"#fit","pos":"arriba","t":"Centrar y ajustar","d":"Centra el diseño o lo ajusta al círculo interior o al exterior."},{"sel":"#eye","pos":"arriba","t":"Ocultar el marco","d":"Oculta el rectángulo y los manejadores para ver el diseño limpio."},{"sel":"#done","pos":"arriba","t":"Broche terminado","d":"Muestra el broche como quedará prensado, solo el círculo interior."},{"sel":"#dpos","pos":"izq","t":"Posición","d":"Horizontal, vertical, tamaño y giro exactos. Puedes escribir cuentas y otras unidades, como 50+7mm."},{"sel":"#seg","pos":"izq","t":"Relleno del borde","d":"Automático usa el color de la orilla, Color uno que elijas, Según el contenido continúa el diseño con Photoshop, y Generativo usa Adobe Firefly."},{"sel":"#color","pos":"abajo","t":"Color del borde","d":"Elige el color, o haz clic en el diseño para tomarlo. El cuentagotas lo toma directamente."},{"sel":"#gen","pos":"izq","t":"Generar","d":"Con Generativo dice Generar con IA la primera vez; cuando el borde ya está hecho, Volver a generar hace otra versión. Ctrl + Z vuelve a la anterior."},{"sel":"#fillall","pos":"izq","t":"Rellenar pendientes","d":"Rellena, uno tras otro, todos los diseños a los que aún les falta el borde."},{"sel":"#fmt","pos":"izq","t":"Formato","d":"PNG o JPG, al tamaño real del círculo exterior y a 300 ppp."},{"sel":"#expall","pos":"arriba","t":"Exportar","d":"Guarda cada diseño como un archivo numerado, con la línea de corte si la quieres, listo para imprimir."},{"sel":"#clear","pos":"abajo","t":"Limpiar todo","d":"Quita todos los diseños para empezar otro proyecto. Tus presets y tus archivos originales no se borran."}],"bloqueos":[{"sel":"#add,#start,#bdir","m":"En Photoshop esto agrega tus propios diseños."},{"sel":"#exp1,#expall","m":"En Photoshop esto guarda cada broche a 300 ppp, listo para imprimir."},{"sel":"#save,#open,#rec,#pexp,#pimp","m":"Esto funciona dentro de Photoshop, con tus propios archivos."}]}</script>
+
+  <script src="../../pinest/demo/preparar.js"></script>
+  <script src="../../demo.js"></script>
+</section>
+
+<section class="seccion" id="funciones">
+  <h2>Funciones clave</h2>
+  <ol class="funciones">
+    <li><span class="func-n">01</span><h3>Un archivo, un broche</h3><p>Agrega tus diseños PNG o JPG, o una carpeta entera. Cada uno es un broche.</p></li>
+    <li><span class="func-n">02</span><h3>Cualquier tamaño de broche</h3><p>Grande viene en 57 / 70 mm, y puedes crear presets para cualquier máquina.</p></li>
+    <li><span class="func-n">03</span><h3>Acomódalo a mano</h3><p>Arrastra, escala y gira el diseño, o escribe valores exactos.</p></li>
+    <li><span class="func-n">04</span><h3>Borde automático</h3><p>Rellena el borde con el color de la orilla de tu diseño.</p></li>
+    <li><span class="func-n">05</span><h3>Según el contenido</h3><p>Photoshop continúa tu diseño hacia el borde, sin copiar letras.</p></li>
+    <li><span class="func-n">06</span><h3>Relleno generativo</h3><p>Adobe Firefly inventa el borde por ti, con varias versiones para elegir.</p></li>
+    <li><span class="func-n">07</span><h3>Listo para imprimir</h3><p>Exporta cada broche a tamaño real y a 300 ppp, numerado y con la línea de corte.</p></li>
+    <li><span class="func-n">08</span><h3>Tu trabajo, a salvo</h3><p>Se guarda solo. Ctrl + Z deshace, y puedes recuperar el último trabajo.</p></li>
+  </ol>
+</section>
+
+<section class="seccion" id="galeria">
   <div class="titulo-fila"><h2>De un vistazo</h2><div class="flechas"><button type="button" data-paso="-1" aria-label="Anterior">←</button><button type="button" data-paso="1" aria-label="Siguiente">→</button></div></div>
   <div class="carrusel" tabindex="0">
     <figure class="foto"><a href="../../pinest/img/es/1.png"><img src="../../pinest/img/es/1.png" width="1360" height="800" alt="PiNest 1/5"></a></figure>
@@ -52,19 +110,99 @@
   </div>
 </section>
 
-<section class="seccion guia" id="guia">
-  <h2>Guía paso a paso</h2>
-  <div class="texto"><h2>Abrir el panel</h2><p>Reinicia Photoshop después de instalar. Abre Ventana &gt; Extensiones (heredadas) &gt; PiNest.</p><p>Para cambiar el idioma, la unidad o la línea de corte, abre el menú ≡ del panel (arriba a la derecha de su pestaña, como en cualquier panel de Photoshop) y elige Configuración de PiNest…. En esta ayuda, ≡ quiere decir ese menú de configuración.</p><h2>Círculo interior, círculo exterior y presets</h2><p>Cada broche tiene dos círculos. El círculo interior es la cara que se ve en el broche. El círculo exterior es donde recortas el papel: la parte entre los dos círculos queda por debajo del broche al prensarlo.</p><p>PiNest trae el preset Grande, de 57 / 70 mm, pero no se limita a un tamaño. Pulsa + junto a Preset para crear los tuyos para cualquier tamaño de broche, con el círculo interior y exterior que pida tu máquina. Tus presets se pueden editar, borrar, exportar e importar desde ≡.</p><h2>Agregar tus diseños</h2><p>Toca el icono de imagen debajo de la lista y elige tus archivos PNG o JPG, o el de carpeta para agregar todos los PNG y JPG de una carpeta. Cada archivo es un broche. También puedes arrastrarlos al panel.</p><p>Los otros iconos de debajo de la lista duplican los diseños elegidos, para probar otra versión del mismo broche, y limpian todo para empezar otro proyecto.</p><p>La lista muestra cada diseño y lo que le falta, como rellenar el borde o un aviso de baja resolución.</p><figure><a href="../../pinest/img/guia/es/1-add.png"><img src="../../pinest/img/guia/es/1-add.png" width="1360" height="800" loading="lazy" alt="Agregar y elegir: agregar imágenes, un broche por archivo, elegir varias, quitar y deshacer, presets y aviso de calidad."></a></figure><h2>Acomodar un diseño</h2><p>Arrástralo en la vista previa o usa las flechas. Con Mayús se mueve a 45° o 90°. Arrastra una esquina para escalarlo.</p><p>Los botones bajo la vista previa centran el diseño o lo ajustan al círculo interior o exterior. El ojo oculta el rectángulo y los manejadores; el último botón muestra el broche terminado.</p><figure><a href="../../pinest/img/guia/es/2-place.png"><img src="../../pinest/img/guia/es/2-place.png" width="1360" height="800" loading="lazy" alt="Acomodar cada diseño: mover, escalar, girar, ajustar al círculo interior o exterior, medidas exactas y ver el broche terminado."></a></figure><h2>Rellenar el borde</h2><p>El borde es la parte entre los dos círculos que queda por debajo del broche. Elige cómo con los cuatro iconos: Automático (varita) usa el color de la orilla de tu diseño, Color (balde) un color que tú elijas, Según el contenido (parche) continúa el diseño con Photoshop, y Relleno generativo (destellos) usa Adobe Firefly, necesita internet y, según tu plan de Adobe, puede usar créditos generativos. La línea de abajo muestra con un icono pequeño qué usa cada diseño.</p><p>Para cambiar el color, toca el cuadro de color. Con esa ventana abierta, haz clic en el diseño para tomar un color y luego en Aceptar. El icono del cuentagotas lo toma directamente.</p><p>Para rellenar todos los que faltan, pulsa el botón Rellenar … pendientes.</p><figure><a href="../../pinest/img/guia/es/3-border.png"><img src="../../pinest/img/guia/es/3-border.png" width="1360" height="800" loading="lazy" alt="Rellenar el borde: color automático, color y cuentagotas, según el contenido, relleno generativo con Adobe Firefly y rellenar pendientes."></a></figure><h2>Exportar</h2><p>Pulsa Exportar todas, escribe un nombre y elige una carpeta. Cada diseño se guarda como un archivo al tamaño real del círculo exterior, a 300 ppp, numerado después del nombre. Con el preset Grande son 70 mm (827 × 827 px); con tus presets, la medida que les diste.</p><p>Para cambiar la medida del broche, crea un preset con el + junto a Preset.</p><figure><a href="../../pinest/img/guia/es/4-export.png"><img src="../../pinest/img/guia/es/4-export.png" width="1360" height="800" loading="lazy" alt="Exportar: un archivo por broche al tamaño del círculo exterior a 300 ppp, exportar todas o las elegidas, PNG o JPG, línea de corte, e imprimir, recortar y prensar."></a></figure><h2>Deshacer y recuperar</h2><p>Pulsa Ctrl+Z para deshacer un cambio, incluso un diseño que quitaste por error.</p><p>Tu trabajo se guarda solo. Si minimizas el panel, queda como estaba; si Photoshop se cierra, abre ≡ › Recuperar último trabajo. También puedes guardar un proyecto con ≡ › Guardar trabajo… y abrirlo después.</p><figure><a href="../../pinest/img/guia/es/5-everyday.png"><img src="../../pinest/img/guia/es/5-everyday.png" width="1360" height="800" loading="lazy" alt="Trabajo diario: se guarda solo, proyectos, unidades, sombra entre círculos, cuatro colores de interfaz, español e inglés."></a></figure><h2>Si algo no funciona</h2><p>El panel no sale en el menú: reinicia Photoshop.</p><p>Apareció un documento llamado PiNest: PiNest lo mantiene abierto mientras trabajas para que Photoshop no vuelva a su pantalla de inicio. Se cierra al exportar y puedes cerrarlo cuando quieras.</p><p>¿Sigue sin funcionar? Escribe a <a href="mailto:procyonstudio0@gmail.com">procyonstudio0@gmail.com</a> con tu versión de Photoshop y una captura.</p></div>
+<section class="seccion" id="primero">
+  <h2>Tus primeros broches en 5 pasos</h2>
+  <p class="sub">Los pasos 3 y 4 los puedes seguir en la demo de arriba.</p>
+  <ol class="primero">
+    <li><h3>Abre el panel</h3><p>Abre Ventana &gt; Extensiones (heredadas) &gt; PiNest. Si no está, reinicia Photoshop.</p></li>
+    <li><h3>Agrega tus diseños</h3><p>Toca el icono de imagen debajo de la lista y elige tus PNG o JPG. El preset Grande es de 57 / 70 mm.</p></li>
+    <li><h3>Acomoda cada diseño</h3><p>Arrástralo en la vista previa, o usa los botones de abajo para centrarlo o ajustarlo a un círculo.</p></li>
+    <li><h3>Rellena el borde</h3><p>Elige Automático, Color, Según el contenido o Generativo. Pulsa Rellenar pendientes para hacerlos todos.</p></li>
+    <li><h3>Exporta e imprime</h3><p>Pulsa Exportar todas, escribe un nombre y elige una carpeta. Cada broche se guarda a 300 ppp.</p></li>
+  </ol>
 </section>
 
-<section class="seccion enlaces">
-  <a href="privacy.html">Política de privacidad</a>
-  <a href="terms.html">Términos de uso</a>
-  <a href="../../es/#plugins">Todos los plugins</a>
+<section class="seccion guia" id="guia">
+  <h2>Guía paso a paso</h2>
+  <div class="texto"><h2>Abrir el panel</h2><p>Reinicia Photoshop después de instalar. Abre Ventana &gt; Extensiones (heredadas) &gt; PiNest.</p><p>Para cambiar el idioma, la unidad o la línea de corte, abre el menú ≡ del panel (arriba a la derecha de su pestaña, como en cualquier panel de Photoshop) y elige Configuración de PiNest…. En esta ayuda, ≡ quiere decir ese menú de configuración.</p><h2>Círculo interior, círculo exterior y presets</h2><p>Cada broche tiene dos círculos. El círculo interior es la cara que se ve en el broche. El círculo exterior es donde recortas el papel: la parte entre los dos círculos queda por debajo del broche al prensarlo.</p><p>PiNest trae el preset Grande, de 57 / 70 mm, pero no se limita a un tamaño. Pulsa + junto a Preset para crear los tuyos para cualquier tamaño de broche, con el círculo interior y exterior que pida tu máquina. Tus presets se pueden editar, borrar, exportar e importar desde ≡.</p><h2>Agregar tus diseños</h2><p>Toca el icono de imagen debajo de la lista y elige tus archivos PNG o JPG, o el de carpeta para agregar todos los PNG y JPG de una carpeta. Cada archivo es un broche. También puedes arrastrarlos al panel.</p><p>Los otros iconos de debajo de la lista duplican los diseños elegidos, para probar otra versión del mismo broche, y limpian todo para empezar otro proyecto.</p><p>La lista muestra cada diseño y lo que le falta, como rellenar el borde o un aviso de baja resolución.</p><figure><a href="../../pinest/img/guia/es/1-add.png"><img src="../../pinest/img/guia/es/1-add.png" width="1360" height="800" loading="lazy" alt="Agregar y elegir: agregar imágenes, un broche por archivo, elegir varias, quitar y deshacer, presets y aviso de calidad."></a></figure><h2>Acomodar un diseño</h2><p>Arrástralo en la vista previa o usa las flechas. Con Shift se mueve a 45° o 90°. Arrastra una esquina para escalarlo.</p><p>Los botones bajo la vista previa centran el diseño o lo ajustan al círculo interior o exterior. El ojo oculta el rectángulo y los manejadores; el último botón muestra el broche terminado.</p><figure><a href="../../pinest/img/guia/es/2-place.png"><img src="../../pinest/img/guia/es/2-place.png" width="1360" height="800" loading="lazy" alt="Acomodar cada diseño: mover, escalar, girar, ajustar al círculo interior o exterior, medidas exactas y ver el broche terminado."></a></figure><h2>Rellenar el borde</h2><p>El borde es la parte entre los dos círculos que queda por debajo del broche. Elige cómo con los cuatro iconos: Automático (varita) usa el color de la orilla de tu diseño, Color (balde) un color que tú elijas, Según el contenido (parche) continúa el diseño con Photoshop, y Relleno generativo (destellos) usa Adobe Firefly, necesita internet y, según tu plan de Adobe, puede usar créditos generativos. La línea de abajo muestra con un icono pequeño qué usa cada diseño.</p><p>Para cambiar el color, toca el cuadro de color. Con esa ventana abierta, haz clic en el diseño para tomar un color y luego en Aceptar. El icono del cuentagotas lo toma directamente.</p><p>Para rellenar todos los que faltan, pulsa el botón Rellenar … pendientes.</p><figure><a href="../../pinest/img/guia/es/3-border.png"><img src="../../pinest/img/guia/es/3-border.png" width="1360" height="800" loading="lazy" alt="Rellenar el borde: color automático, color y cuentagotas, según el contenido, relleno generativo con Adobe Firefly y rellenar pendientes."></a></figure><h2>Exportar</h2><p>Pulsa Exportar todas, escribe un nombre y elige una carpeta. Cada diseño se guarda como un archivo al tamaño real del círculo exterior, a 300 ppp, numerado después del nombre. Con el preset Grande son 70 mm (827 × 827 px); con tus presets, la medida que les diste.</p><p>Para cambiar la medida del broche, crea un preset con el + junto a Preset.</p><figure><a href="../../pinest/img/guia/es/4-export.png"><img src="../../pinest/img/guia/es/4-export.png" width="1360" height="800" loading="lazy" alt="Exportar: un archivo por broche al tamaño del círculo exterior a 300 ppp, exportar todas o las elegidas, PNG o JPG, línea de corte, e imprimir, recortar y prensar."></a></figure><h2>Deshacer y recuperar</h2><p>Pulsa Ctrl+Z para deshacer un cambio, incluso un diseño que quitaste por error.</p><p>Tu trabajo se guarda solo. Si minimizas el panel, queda como estaba; si Photoshop se cierra, abre ≡ › Recuperar último trabajo. También puedes guardar un proyecto con ≡ › Guardar trabajo… y abrirlo después.</p><figure><a href="../../pinest/img/guia/es/5-everyday.png"><img src="../../pinest/img/guia/es/5-everyday.png" width="1360" height="800" loading="lazy" alt="Trabajo diario: se guarda solo, proyectos, unidades, sombra entre círculos, cuatro colores de interfaz, español e inglés."></a></figure></div>
 </section>
-<script>
-(function(){var c=document.querySelector('.carrusel');document.querySelectorAll('[data-paso]').forEach(function(b){b.addEventListener('click',function(){c.scrollBy({left:c.clientWidth*0.9*b.dataset.paso,behavior:'smooth'})})})})();
-</script>
+
+<section class="seccion" id="atajos">
+  <h2>Atajos de teclado</h2>
+  <table class="atajos">
+    <thead><tr><th scope="col">Teclas</th><th scope="col">Qué hace</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>←</kbd><span class="sep">/</span><kbd>→</kbd><span class="sep">/</span><kbd>↑</kbd><span class="sep">/</span><kbd>↓</kbd></td><td>En la vista previa, mueven el diseño. Con Shift avanza más.</td></tr>
+      <tr><td><kbd>↑</kbd><span class="sep">/</span><kbd>↓</kbd></td><td>En la lista, van al diseño anterior o siguiente. Con Shift eliges varios.</td></tr>
+      <tr><td><kbd>Re Pág</kbd><span class="sep">/</span><kbd>Av Pág</kbd></td><td>Van al diseño anterior o siguiente.</td></tr>
+      <tr><td><kbd>Shift</kbd><span class="sep">+</span><kbd>clic</kbd><span class="sep">/</span><kbd>Ctrl</kbd><span class="sep">+</span><kbd>clic</kbd></td><td>Elige varios diseños de la lista: Shift elige un rango y Ctrl suma o quita uno.</td></tr>
+      <tr><td><kbd>Alt</kbd><span class="sep">+</span><kbd>↑</kbd><span class="sep">/</span><kbd>↓</kbd></td><td>Sube o baja el diseño elegido en la lista. También puedes arrastrarlo.</td></tr>
+      <tr><td><kbd>Ctrl</kbd><span class="sep">+</span><kbd>A</kbd></td><td>Elige todos los diseños.</td></tr>
+      <tr><td><kbd>Ctrl</kbd><span class="sep">+</span><kbd>Z</kbd></td><td>Deshace un cambio, incluso un diseño que quitaste por error.</td></tr>
+      <tr><td><kbd>Supr</kbd></td><td>Quita de la lista los diseños elegidos. Tus archivos no se borran.</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Cierra un menú o el selector de color.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="seccion" id="problemas">
+  <h2>Si algo no funciona</h2>
+  <div class="acordeon">
+    <details><summary>El panel no sale en el menú</summary><p>Reinicia Photoshop. PiNest está en Ventana &gt; Extensiones (heredadas).</p></details>
+    <details><summary>Apareció un documento llamado PiNest</summary><p>PiNest lo mantiene abierto mientras trabajas para que Photoshop no vuelva a su pantalla de inicio. Se cierra al exportar y puedes cerrarlo cuando quieras.</p></details>
+    <details><summary>El relleno generativo no funciona</summary><p>Necesita internet y depende de tu plan de Adobe y de tus créditos generativos. Revisa que esté activo en Edición &gt; Relleno generativo.</p></details>
+    <details><summary>Moví el diseño y se fue el relleno</summary><p>Cada relleno está hecho para una posición. Deshaz para volver a ella, o rellena otra vez.</p></details>
+    <details><summary>Cerré Photoshop sin guardar</summary><p>Abre ≡ › Recuperar último trabajo. Tu trabajo se guarda solo.</p></details>
+  </div>
+  <p class="ayuda-fin">¿Sigue sin funcionar? Escribe a <a href="mailto:procyonstudio0@gmail.com">procyonstudio0@gmail.com</a> con tu versión de Photoshop y una captura.</p>
+</section>
+
+<section class="seccion dos-col" id="compatibilidad">
+  <div>
+    <h2>Compatibilidad</h2>
+    <dl class="compat">
+      <div><dt>Adobe Photoshop</dt><dd>2027</dd></div>
+      <div><dt>Sistema</dt><dd>Windows</dd></div>
+      <div><dt>Idiomas</dt><dd>Español e inglés</dd></div>
+      <div><dt>Archivos</dt><dd>PNG y JPG</dd></div>
+      <div><dt>Exportación</dt><dd>PNG o JPG a 300 ppp</dd></div>
+      <div><dt>Relleno generativo</dt><dd>Necesita internet y créditos</dd></div>
+    </dl>
+  </div>
+  <div id="novedades">
+    <h2>Novedades</h2>
+    <article class="version"><h3>1.0.0 <span>Diciembre de 2026</span></h3><ul><li>Primera versión.</li></ul></article>
+  </div>
+</section>
+
+<section class="final">
+  <span class="estrella-final"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 0 L18 10 L28 14 L18 18 L14 28 L10 18 L0 14 L10 10Z" fill="currentColor"/></svg></span>
+  <h2>¿Listo para tu próxima tanda de broches?</h2>
+  <p class="acciones centro"><span class="boton apagado" aria-disabled="true">Pronto en Adobe Exchange</span><a class="boton secundario" href="#demo">Pruébalo aquí</a></p>
+</section>
+
+<section class="seccion" id="mas">
+  <h2>Más plugins</h2>
+  <div class="tarjetas dos">
+    <a class="tarjeta" href="../../es/gridnest/" style="--acento:#FFBE80;--acento-fuerte:#F39034">
+      <img class="tarjeta-foto" src="../../gridnest/img/es/1.png" width="1360" height="800" alt="" loading="lazy">
+      <div class="tarjeta-texto">
+        <div class="tarjeta-cabeza"><img class="icono" src="../../gridnest/img/icono.png" width="52" height="52" alt=""><div><span class="programa">Illustrator</span><h3>GridNest</h3></div></div>
+        <p>Repite tus diseños en cuadrículas exactas sobre la hoja, con marcas de corte y series numeradas, listas para imprimir y cortar.</p>
+        <span class="mas">Ver plugin →</span>
+      </div>
+    </a>
+    <a class="tarjeta" href="../../es/sticknest/" style="--acento:#8FE3B6;--acento-fuerte:#209B60">
+      <img class="tarjeta-foto" src="../../sticknest/img/es/1.png" width="1360" height="800" alt="" loading="lazy">
+      <div class="tarjeta-texto">
+        <div class="tarjeta-cabeza"><img class="icono" src="../../sticknest/img/icono.png" width="52" height="52" alt=""><div><span class="programa">Illustrator</span><h3>StickNest</h3></div></div>
+        <p>Acomoda tus stickers PNG por su silueta real para que quepan más en cada hoja, y crea la línea de corte sola.</p>
+        <span class="mas">Ver plugin →</span>
+      </div>
+    </a>
+  </div>
+</section>
+
 </main>
 <footer class="pie"><div class="pie-dentro">
   <div class="pie-a">
@@ -77,7 +215,7 @@
     <a href="../../es/sticknest/">StickNest</a>
     <a href="../../es/#soporte">Soporte</a>
   </nav>
-  <p class="legal">© 2026 Procyon Studio. Adobe, Photoshop e Illustrator son marcas de Adobe. Procyon Studio no está afiliado a Adobe.</p>
+  <p class="legal">© 2026 Procyon Studio. Adobe, Photoshop e Illustrator son marcas de Adobe. Procyon Studio no está afiliado a Adobe. El código de esta web y de sus demos es de Procyon Studio. No se permite copiarlo ni reutilizarlo.</p>
 </div></footer>
 <script>
 document.querySelectorAll('[data-idioma]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('idioma',a.dataset.idioma)}catch(e){}})});

@@ -15,9 +15,7 @@
 <link rel="icon" href="../img/simbolo.svg" type="image/svg+xml">
 <link rel="icon" href="../img/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="../img/simbolo-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap">
+<link rel="preload" href="../fuentes/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../estilo.css">
 </head>
 <body>
@@ -31,17 +29,77 @@
   </nav>
 </div></header>
 <main id="contenido">
+<nav class="indice" aria-label="On this page"><a href="#funciones">Key features</a><a href="#galeria">At a glance</a><a href="#primero">Your first sheet in 5 steps</a><a href="#guia">Step-by-step guide</a><a href="#atajos">Keyboard shortcuts</a><a href="#problemas">Troubleshooting</a><a href="#compatibilidad">Compatibility</a></nav>
 
 <section class="cabecera">
   <img class="icono" src="../sticknest/img/icono.png" width="104" height="104" alt="">
   <div>
     <h1>StickNest</h1>
     <p class="entrada"><strong>Plugin for Adobe Illustrator.</strong> Nest your PNG stickers by their real outline to fit more on every sheet, and create the cut line automatically.</p>
-    <p class="acciones"><span class="boton apagado" aria-disabled="true">Coming soon to Adobe Exchange</span><a class="boton secundario" href="#guia">Step-by-step guide</a></p>
+    <p class="acciones"><span class="boton apagado" aria-disabled="true">Coming soon to Adobe Exchange</span></p>
   </div>
 </section>
 
-<section class="seccion">
+<section class="seccion demo-sec" id="demo">
+  <h2>Try it here</h2>
+  <p class="sub">This is the real panel with sample designs. Try the mode, rotation, Center and the sheets, and see the result. Nothing is uploaded and you do not need Illustrator.</p>
+  <div class="demo">
+    <div class="demo-marco">
+    <div class="demo-ventana" data-tono="negro" style="width:940px">
+      <div class="demo-pestana">
+        <b>StickNest</b><span class="demo-vivo">Live demo · try any control</span>
+        <span class="demo-tonos" role="group" aria-label="Interface color"><button type="button" data-tono="negro" aria-pressed="true" title="Dark" aria-label="Dark"></button><button type="button" data-tono="gris-oscuro" aria-pressed="false" title="Medium dark" aria-label="Medium dark"></button><button type="button" data-tono="gris-claro" aria-pressed="false" title="Medium light" aria-label="Medium light"></button><button type="button" data-tono="casi-blanco" aria-pressed="false" title="Light" aria-label="Light"></button></span>
+        <button type="button" class="demo-boton" data-accion="numeros" aria-pressed="false">Hide numbers</button>
+        <button type="button" class="demo-boton" data-accion="reiniciar" title="Clears the sheet and keeps the sticker list">Reset demo</button>
+        <button type="button" class="demo-nat" aria-label="Panel menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><div class="demo-menu" hidden><button type="button">StickNest settings…</button></div>
+      </div>
+      <div class="demo-cuerpo">
+      <iframe title="StickNest panel, live demo" data-src="../sticknest/demo/panel.html" style="height:871px"></iframe></div>
+      <p class="demo-carga">Loading the panel…</p>
+    </div>
+    </div>
+    <p class="demo-pie">Click a number in the demo, or below, to see what each control does.</p>
+    <figure class="demo-foto"><img src="../sticknest/img/en/1.png" width="1360" height="800" alt="StickNest" loading="lazy"><figcaption>The live demo needs a wider screen. Open this page on a computer to try it.</figcaption></figure>
+  </div>
+  <ol class="leyenda" aria-label="Controls of the demo">
+    <li><button type="button" data-n="1" aria-pressed="false"><span class="num">1</span><span><strong>Mode</strong>Arrange only nests the stickers. Arrange + cut also creates the cut line and asks for registration marks on each sheet, except rolls.</span></button></li>
+    <li><button type="button" data-n="2" aria-pressed="false"><span class="num">2</span><span><strong>Sticker list</strong>Set the longest side and the copies of each sticker. Ctrl or Shift selects several to change them together; Delete removes them and Ctrl+Z brings them back.</span></button></li>
+    <li><button type="button" data-n="3" aria-pressed="false"><span class="num">3</span><span><strong>Add stickers</strong>Folder, PNG files or the objects selected in Illustrator. In this demo they are off: it comes with sample stickers.</span></button></li>
+    <li><button type="button" data-n="4" aria-pressed="false"><span class="num">4</span><span><strong>Duplicate and clear</strong>Duplicate uses the same image in two sizes. The brush clears the list to start a new job.</span></button></li>
+    <li><button type="button" data-n="5" aria-pressed="false"><span class="num">5</span><span><strong>Allowed sheets</strong>The sheets StickNest can use. With two sizes it also tries the leftovers on the smaller one. The pencil edits size, margins, cost and, in Arrange + cut, the registration marks.</span></button></li>
+    <li><button type="button" data-n="6" aria-pressed="false"><span class="num">6</span><span><strong>New sheet</strong>Pick one of your presets or make a custom sheet or roll.</span></button></li>
+    <li><button type="button" data-n="7" aria-pressed="false"><span class="num">7</span><span><strong>Gap and rotation</strong>Minimum space between stickers, and how they may turn: freely, every 90° or not at all.</span></button></li>
+    <li><button type="button" data-n="8" aria-pressed="false"><span class="num">8</span><span><strong>Search</strong>How long it looks for a better layout: 10 s, 40 s or 3 min. More time usually fits more stickers.</span></button></li>
+    <li><button type="button" data-n="9" aria-pressed="false"><span class="num">9</span><span><strong>Symmetry and center</strong>Symmetry makes even rows when all pieces have the same shape and size. Center places the layout in the middle of the sheet.</span></button></li>
+    <li><button type="button" data-n="10" aria-pressed="false"><span class="num">10</span><span><strong>Cut line</strong>Offset from the sticker edge (negative goes inward) and smoothing. Smoothing only rounds outward: the cut never gets closer than the offset.</span></button></li>
+    <li><button type="button" data-n="11" aria-pressed="false"><span class="num">11</span><span><strong>Spot color and holes</strong>The cut line goes on its own layer in the spot color you name, such as CutContour. Ignore holes skips the inner holes.</span></button></li>
+    <li><button type="button" data-n="12" aria-pressed="false"><span class="num">12</span><span><strong>Generate</strong>Looks for the best layout. While it works you can pause, or stop and keep the best one so far.</span></button></li>
+    <li><button type="button" data-n="13" aria-pressed="false"><span class="num">13</span><span><strong>Sheet view</strong>The result, sticker by sticker (with its cut line in Arrange + cut). The arrows move between sheets.</span></button></li>
+    <li><button type="button" data-n="14" aria-pressed="false"><span class="num">14</span><span><strong>Options and cost</strong>Each way to use your sheets, with how many fit, how much of the sheet is used and the cost per sticker.</span></button></li>
+    <li><button type="button" data-n="15" aria-pressed="false"><span class="num">15</span><span><strong>Fill space</strong>Adds extra copies in the gaps that are left.</span></button></li>
+    <li><button type="button" data-n="16" aria-pressed="false"><span class="num">16</span><span><strong>Apply</strong>In Illustrator it creates a new document with one artboard per sheet, ready to print (and to cut, in Arrange + cut).</span></button></li>
+  </ol>
+  <script type="application/json" id="demo-datos">{"ancho":940,"alto":871,"minimo":0.6,"flexible":0,"altoMin":0,"margen":0,"clave":"sticknest-dev","pista":"Click a number in the demo, or below, to see what each control does.","textos":{"ocultar":"Hide numbers","mostrar":"Show numbers","de":"{0} of {1}"},"marcas":[{"sel":".modes","pos":"arriba","t":"Mode","d":"Arrange only nests the stickers. Arrange + cut also creates the cut line and asks for registration marks on each sheet, except rolls."},{"sel":"#items","pos":"izq","t":"Sticker list","d":"Set the longest side and the copies of each sticker. Ctrl or Shift selects several to change them together; Delete removes them and Ctrl+Z brings them back."},{"sel":"#bdir","pos":"izq","t":"Add stickers","d":"Folder, PNG files or the objects selected in Illustrator. In this demo they are off: it comes with sample stickers."},{"sel":"#dup","pos":"abajo","t":"Duplicate and clear","d":"Duplicate uses the same image in two sizes. The brush clears the list to start a new job."},{"sel":"#sheets","pos":"izq","t":"Allowed sheets","d":"The sheets StickNest can use. With two sizes it also tries the leftovers on the smaller one. The pencil edits size, margins, cost and, in Arrange + cut, the registration marks."},{"sel":"#add","pos":"izq","t":"New sheet","d":"Pick one of your presets or make a custom sheet or roll."},{"sel":"#gap","pos":"izq","t":"Gap and rotation","d":"Minimum space between stickers, and how they may turn: freely, every 90° or not at all."},{"sel":"#effort","pos":"izq","t":"Search","d":"How long it looks for a better layout: 10 s, 40 s or 3 min. More time usually fits more stickers."},{"sel":".pair:has(#sym)","pos":"izq","t":"Symmetry and center","d":"Symmetry makes even rows when all pieces have the same shape and size. Center places the layout in the middle of the sheet."},{"sel":"#off","pos":"izq","t":"Cut line","d":"Offset from the sticker edge (negative goes inward) and smoothing. Smoothing only rounds outward: the cut never gets closer than the offset."},{"sel":"#ink","pos":"izq","t":"Spot color and holes","d":"The cut line goes on its own layer in the spot color you name, such as CutContour. Ignore holes skips the inner holes."},{"sel":"#go","pos":"izq","t":"Generate","d":"Looks for the best layout. While it works you can pause, or stop and keep the best one so far."},{"sel":"#cv","pos":"izq","t":"Sheet view","d":"The result, sticker by sticker (with its cut line in Arrange + cut). The arrows move between sheets."},{"sel":"#plans","pos":"izq","t":"Options and cost","d":"Each way to use your sheets, with how many fit, how much of the sheet is used and the cost per sticker."},{"sel":"#fill","pos":"arriba","t":"Fill space","d":"Adds extra copies in the gaps that are left."},{"sel":"#apply","pos":"arriba","t":"Apply","d":"In Illustrator it creates a new document with one artboard per sheet, ready to print (and to cut, in Arrange + cut)."}],"bloqueos":[{"sel":"#bdir,#bpng,#start","m":"In Illustrator this adds your own PNG files. The demo uses sample stickers."},{"sel":"#bsel","m":"In Illustrator this adds the objects you have selected."},{"sel":"#apply","m":"In Illustrator, Apply creates a new document with one artboard per sheet."},{"sel":"#exp,#imp,#rec","m":"This works inside Illustrator, with your own files."},{"sel":"drop","m":"In Illustrator you can drop PNG files or folders here. The demo uses sample stickers."}]}</script>
+  <script src="../sticknest/demo/disenos.js"></script>
+  <script src="../sticknest/demo/preparar.js"></script>
+  <script src="../demo.js"></script>
+</section>
+
+<section class="seccion" id="funciones">
+  <h2>Key features</h2>
+  <ol class="funciones">
+    <li><span class="func-n">01</span><h3>Nests by the real outline</h3><p>Each sticker fits by its shape, not its box, so more fit on every sheet.</p></li>
+    <li><span class="func-n">02</span><h3>Cut line made for you</h3><p>Offset, smoothing and holes, on its own layer in the spot color your cutter uses.</p></li>
+    <li><span class="func-n">03</span><h3>Two modes</h3><p>Arrange only, or arrange + cut with the registration marks inside the sheet.</p></li>
+    <li><span class="func-n">04</span><h3>Sheets, rolls and cost</h3><p>Allow several sizes and compare the cost of each option, per sheet and per sticker.</p></li>
+    <li><span class="func-n">05</span><h3>Free rotation</h3><p>Stickers turn at any angle to close the gaps, or every 90° if you prefer.</p></li>
+    <li><span class="func-n">06</span><h3>Fill space</h3><p>Adds extra copies in the leftover gaps with one click.</p></li>
+    <li><span class="func-n">07</span><h3>Units and sums</h3><p>Centimeters, inches and more. Type sums such as 10+5.5cm in any field.</p></li>
+    <li><span class="func-n">08</span><h3>Recover your last work</h3><p>If Illustrator closes, bring back your stickers, sheets and layout.</p></li>
+  </ol>
+</section>
+
+<section class="seccion" id="galeria">
   <div class="titulo-fila"><h2>At a glance</h2><div class="flechas"><button type="button" data-paso="-1" aria-label="Previous">←</button><button type="button" data-paso="1" aria-label="Next">→</button></div></div>
   <div class="carrusel" tabindex="0">
     <figure class="foto"><a href="../sticknest/img/en/1.png"><img src="../sticknest/img/en/1.png" width="1360" height="800" alt="StickNest 1/5"></a></figure>
@@ -52,19 +110,98 @@
   </div>
 </section>
 
-<section class="seccion guia" id="guia">
-  <h2>Step-by-step guide</h2>
-  <div class="texto"><h2>Open the panel</h2><p>Restart Illustrator after installing. Open Window &gt; Extensions &gt; StickNest.</p><p>To change the language, unit or currency, click ≡ on the panel tab and choose StickNest settings… It closes when you move the pointer out of the panel or click outside it.</p><h2>Add your stickers</h2><p>Click PNG or Folder, drag files onto the panel, or select objects in Illustrator and click Selection. The buttons are icons: hold the pointer over one to see its name.</p><p>Use PNG files with a transparent background: without it, the sticker is treated as a rectangle.</p><p>Set the longest side and the copies of each sticker. Use Ctrl or Shift to select several and change them together.</p><p>To use the same image in two sizes, select it and click Duplicate. To remove stickers from the list, select them and press Delete. Ctrl+Z brings them back. The brush clears everything to start a new job.</p><figure><a href="../sticknest/img/guia/en/1-stickers.png"><img src="../sticknest/img/guia/en/1-stickers.png" width="1360" height="800" loading="lazy" alt="Add your stickers: PNG files, folder or selection, size, copies, duplicate, remove and undo."></a></figure><h2>Choose the sheets</h2><p>Click New sheet to pick a preset or make a custom sheet. With the pencil you can edit its size, margins and cost.</p><p>If you allow two sizes, StickNest also tries the leftovers on the smaller one and shows the cost of each option.</p><p>In Arrange + cut, each sheet needs its registration marks, except rolls. Click the pencil and then Add marks, and choose a PDF or PNG that only has the marks, with the same size as the sheet.</p><figure><a href="../sticknest/img/guia/en/2-sheets.png"><img src="../sticknest/img/guia/en/2-sheets.png" width="1360" height="800" loading="lazy" alt="Sheets: presets, margins, registration marks, two sizes, cost and rolls."></a></figure><h2>Generate and apply</h2><p>Click Generate. You can pause, or stop and keep the best layout so far.</p><p>Fill space adds extra copies in the gaps. Apply creates a new document with one artboard per sheet.</p><p>In Arrange + cut mode, the cut line goes on its own layer in the spot color you name.</p><figure><a href="../sticknest/img/guia/en/3-arrange.png"><img src="../sticknest/img/guia/en/3-arrange.png" width="1360" height="800" loading="lazy" alt="Layout: nesting by outline, gap, rotation, search time, symmetry and fill."></a></figure><figure><a href="../sticknest/img/guia/en/4-cut-line.png"><img src="../sticknest/img/guia/en/4-cut-line.png" width="1360" height="800" loading="lazy" alt="Cut line: offset, smoothing, holes, spot color, layers and apply."></a></figure><h2>Shortcuts in the fields</h2><p>Up and Down arrows change the value. Hold Shift for bigger steps or Ctrl for smaller ones.</p><p>You can type formulas and other units, such as 4.25+4.25in. Enter accepts the value and Esc cancels it.</p><h2>Recover your last work</h2><p>If the panel or Illustrator closes, click ≡ on the panel tab, choose StickNest settings… and click Recover last work. The PNG files must still be in the same folder. Objects added with Selection must be added again.</p><figure><a href="../sticknest/img/guia/en/5-everyday.png"><img src="../sticknest/img/guia/en/5-everyday.png" width="1360" height="800" loading="lazy" alt="Everyday work: interface colors, units, sums, costs, presets and recover."></a></figure><h2>If something does not work</h2><p>A piece does not fit: check its size, the margins and the spacing.</p><p>Symmetry is not applied: all the pieces must have the same shape and size.</p><p>The panel is not in the menu: restart Illustrator.</p><p>Still stuck? Write to <a href="mailto:procyonstudio0@gmail.com">procyonstudio0@gmail.com</a> with your Illustrator version and a screenshot.</p></div>
+<section class="seccion" id="primero">
+  <h2>Your first sheet in 5 steps</h2>
+  <p class="sub">You can follow steps 3 to 5 in the demo above.</p>
+  <ol class="primero">
+    <li><h3>Open the panel</h3><p>Open Window &gt; Extensions &gt; StickNest. If it is not there, restart Illustrator.</p></li>
+    <li><h3>Add your stickers</h3><p>Click PNG and choose your files with a transparent background. Set the longest side to 6.5 cm and 5 copies.</p></li>
+    <li><h3>Choose the sheet</h3><p>In Allowed sheets keep 12×18, or click New sheet and pick another size.</p></li>
+    <li><h3>Set the cut line</h3><p>In Arrange + cut, set the offset to 0.2 cm, smoothing to Medium and the spot color your cutter uses, such as CutContour.</p></li>
+    <li><h3>Generate and apply</h3><p>Click Generate, check the sheet and click Apply. Illustrator opens a new document, ready to print and cut.</p></li>
+  </ol>
 </section>
 
-<section class="seccion enlaces">
-  <a href="privacy.html">Privacy policy</a>
-  <a href="terms.html">Terms of use</a>
-  <a href="../#plugins">All plugins</a>
+<section class="seccion guia" id="guia">
+  <h2>Step-by-step guide</h2>
+  <div class="texto"><h2>Open the panel</h2><p>Restart Illustrator after installing. Open Window &gt; Extensions &gt; StickNest.</p><p>To change the language, unit or currency, click ≡ on the panel tab and choose StickNest settings… It closes when you move the pointer out of the panel or click outside it.</p><h2>Add your stickers</h2><p>Click PNG or Folder, drag files onto the panel, or select objects in Illustrator and click Selection. The buttons are icons: hold the pointer over one to see its name.</p><p>Use PNG files with a transparent background: without it, the sticker is treated as a rectangle.</p><p>Set the longest side and the copies of each sticker. Use Ctrl or Shift to select several and change them together.</p><p>To use the same image in two sizes, select it and click Duplicate. To remove stickers from the list, select them and press Delete. Ctrl+Z brings them back. The brush clears everything to start a new job.</p><figure><a href="../sticknest/img/guia/en/1-stickers.png"><img src="../sticknest/img/guia/en/1-stickers.png" width="1360" height="800" loading="lazy" alt="Add your stickers: PNG files, folder or selection, size, copies, duplicate, remove and undo."></a></figure><h2>Choose the sheets</h2><p>Click New sheet to pick a preset or make a custom sheet. With the pencil you can edit its size, margins and cost.</p><p>If you allow two sizes, StickNest also tries the leftovers on the smaller one and shows the cost of each option.</p><p>In Arrange + cut, each sheet needs its registration marks, except rolls. Click the pencil and then Add marks, and choose a PDF or PNG that only has the marks, with the same size as the sheet.</p><figure><a href="../sticknest/img/guia/en/2-sheets.png"><img src="../sticknest/img/guia/en/2-sheets.png" width="1360" height="800" loading="lazy" alt="Sheets: presets, margins, registration marks, two sizes, cost and rolls."></a></figure><h2>Generate and apply</h2><p>Click Generate. You can pause, or stop and keep the best layout so far.</p><p>Fill space adds extra copies in the gaps. Apply creates a new document with one artboard per sheet.</p><p>In Arrange + cut mode, the cut line goes on its own layer in the spot color you name.</p><figure><a href="../sticknest/img/guia/en/3-arrange.png"><img src="../sticknest/img/guia/en/3-arrange.png" width="1360" height="800" loading="lazy" alt="Layout: nesting by outline, gap, rotation, search time, symmetry and fill."></a></figure><figure><a href="../sticknest/img/guia/en/4-cut-line.png"><img src="../sticknest/img/guia/en/4-cut-line.png" width="1360" height="800" loading="lazy" alt="Cut line: offset, smoothing, holes, spot color, layers and apply."></a></figure><h2>Recover your last work</h2><p>If the panel or Illustrator closes, click ≡ on the panel tab, choose StickNest settings… and click Recover last work. The PNG files must still be in the same folder. Objects added with Selection must be added again.</p><figure><a href="../sticknest/img/guia/en/5-everyday.png"><img src="../sticknest/img/guia/en/5-everyday.png" width="1360" height="800" loading="lazy" alt="Everyday work: interface colors, units, sums, costs, presets and recover."></a></figure></div>
 </section>
-<script>
-(function(){var c=document.querySelector('.carrusel');document.querySelectorAll('[data-paso]').forEach(function(b){b.addEventListener('click',function(){c.scrollBy({left:c.clientWidth*0.9*b.dataset.paso,behavior:'smooth'})})})})();
-</script>
+
+<section class="seccion" id="atajos">
+  <h2>Keyboard shortcuts</h2>
+  <table class="atajos">
+    <thead><tr><th scope="col">Keys</th><th scope="col">What it does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>↑</kbd><span class="sep">/</span><kbd>↓</kbd></td><td>Change the value of a field. Hold Shift for bigger steps or Ctrl for smaller ones.</td></tr>
+      <tr><td><kbd>Enter</kbd></td><td>Accept the value. Clicking anywhere else, even in Illustrator, also accepts it.</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Go back to the previous value.</td></tr>
+      <tr><td><kbd>10+5.5cm</kbd></td><td>Type sums and other units in any field.</td></tr>
+      <tr><td><kbd>Ctrl</kbd><span class="sep">/</span><kbd>Shift</kbd></td><td>Hold while clicking to select several stickers and change them together.</td></tr>
+      <tr><td><kbd>Delete</kbd></td><td>Remove the selected stickers from the list.</td></tr>
+      <tr><td><kbd>Ctrl</kbd><span class="sep">+</span><kbd>Z</kbd></td><td>Bring back the stickers you removed.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="seccion" id="problemas">
+  <h2>Troubleshooting</h2>
+  <div class="acordeon">
+    <details><summary>A piece does not fit</summary><p>Check its size, the sheet margins and the gap. It must fit inside the sheet with its cut line.</p></details>
+    <details><summary>A sticker is nested as a rectangle</summary><p>The PNG has no transparent background. Export it with transparency and add it again.</p></details>
+    <details><summary>Apply and Fill space are off</summary><p>Something changed after generating. Click Generate again.</p></details>
+    <details><summary>Arrange + cut asks for marks</summary><p>Each sheet needs its registration marks, except rolls. Click the pencil, then Add marks, and choose a PDF or PNG with only the marks, the same size as the sheet.</p></details>
+    <details><summary>Symmetry is not applied</summary><p>All the pieces must have the same shape and size.</p></details>
+    <details><summary>Recover brings the stickers but not the layout</summary><p>The layout only comes back if all the PNG files are still in the same folder and did not change. Objects added with Selection must be added again.</p></details>
+    <details><summary>The panel is not in the menu</summary><p>Restart Illustrator. StickNest works with Illustrator 2027.</p></details>
+  </div>
+  <p class="ayuda-fin">Still stuck? Write to <a href="mailto:procyonstudio0@gmail.com">procyonstudio0@gmail.com</a> with your Illustrator version and a screenshot.</p>
+</section>
+
+<section class="seccion dos-col" id="compatibilidad">
+  <div>
+    <h2>Compatibility</h2>
+    <dl class="compat">
+      <div><dt>Adobe Illustrator</dt><dd>2027 (version 31)</dd></div>
+      <div><dt>System</dt><dd>Windows</dd></div>
+      <div><dt>Languages</dt><dd>English and Spanish</dd></div>
+      <div><dt>Units</dt><dd>cm, mm, in, pt and more</dd></div>
+      <div><dt>Currency</dt><dd>US$ and C$</dd></div>
+    </dl>
+  </div>
+  <div id="novedades">
+    <h2>Release notes</h2>
+    <article class="version"><h3>1.0.0 <span>December 2026</span></h3><ul><li>First release.</li></ul></article>
+  </div>
+</section>
+
+<section class="final">
+  <span class="estrella-final"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 0 L18 10 L28 14 L18 18 L14 28 L10 18 L0 14 L10 10Z" fill="currentColor"/></svg></span>
+  <h2>Ready to fit more stickers on every sheet?</h2>
+  <p class="acciones centro"><span class="boton apagado" aria-disabled="true">Coming soon to Adobe Exchange</span><a class="boton secundario" href="#demo">Try it here</a></p>
+</section>
+
+<section class="seccion" id="mas">
+  <h2>More plugins</h2>
+  <div class="tarjetas dos">
+    <a class="tarjeta" href="../pinest/" style="--acento:#9BB9E2;--acento-fuerte:#3667AF">
+      <img class="tarjeta-foto" src="../pinest/img/en/1.png" width="1360" height="800" alt="" loading="lazy">
+      <div class="tarjeta-texto">
+        <div class="tarjeta-cabeza"><img class="icono" src="../pinest/img/icono.png" width="52" height="52" alt=""><div><span class="programa">Photoshop</span><h3>PiNest</h3></div></div>
+        <p>Place your designs on round button pin templates, add the border and export each pin ready to print, at real size and 300 ppi.</p>
+        <span class="mas">View plugin →</span>
+      </div>
+    </a>
+    <a class="tarjeta" href="../gridnest/" style="--acento:#FFBE80;--acento-fuerte:#F39034">
+      <img class="tarjeta-foto" src="../gridnest/img/en/1.png" width="1360" height="800" alt="" loading="lazy">
+      <div class="tarjeta-texto">
+        <div class="tarjeta-cabeza"><img class="icono" src="../gridnest/img/icono.png" width="52" height="52" alt=""><div><span class="programa">Illustrator</span><h3>GridNest</h3></div></div>
+        <p>Repeat your designs in perfect grids on the sheet, with crop marks and numbered sets, ready to print and cut.</p>
+        <span class="mas">View plugin →</span>
+      </div>
+    </a>
+  </div>
+</section>
+
 </main>
 <footer class="pie"><div class="pie-dentro">
   <div class="pie-a">
@@ -77,7 +214,7 @@
     <a href="../sticknest/">StickNest</a>
     <a href="../#soporte">Support</a>
   </nav>
-  <p class="legal">© 2026 Procyon Studio. Adobe, Photoshop and Illustrator are trademarks of Adobe. Procyon Studio is not affiliated with Adobe.</p>
+  <p class="legal">© 2026 Procyon Studio. Adobe, Photoshop and Illustrator are trademarks of Adobe. Procyon Studio is not affiliated with Adobe. The code of this site and its demos belongs to Procyon Studio. It may not be copied or reused.</p>
 </div></footer>
 <script>
 document.querySelectorAll('[data-idioma]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('idioma',a.dataset.idioma)}catch(e){}})});

@@ -15,9 +15,7 @@
 <link rel="icon" href="../img/simbolo.svg" type="image/svg+xml">
 <link rel="icon" href="../img/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="../img/simbolo-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap">
+<link rel="preload" href="../fuentes/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../estilo.css">
 </head>
 <body>
@@ -31,17 +29,80 @@
   </nav>
 </div></header>
 <main id="contenido">
+<nav class="indice" aria-label="On this page"><a href="#funciones">Key features</a><a href="#galeria">At a glance</a><a href="#primero">Your first sheet in 5 steps</a><a href="#guia">Step-by-step guide</a><a href="#atajos">Keyboard shortcuts</a><a href="#problemas">Troubleshooting</a><a href="#compatibilidad">Compatibility</a></nav>
 
 <section class="cabecera">
   <img class="icono" src="../gridnest/img/icono.png" width="104" height="104" alt="">
   <div>
     <h1>GridNest</h1>
     <p class="entrada"><strong>Plugin for Adobe Illustrator.</strong> Repeat your designs in perfect grids on the sheet, with crop marks and numbered sets, ready to print and cut.</p>
-    <p class="acciones"><span class="boton apagado" aria-disabled="true">Coming soon to Adobe Exchange</span><a class="boton secundario" href="#guia">Step-by-step guide</a></p>
+    <p class="acciones"><span class="boton apagado" aria-disabled="true">Coming soon to Adobe Exchange</span></p>
   </div>
 </section>
 
-<section class="seccion">
+<section class="seccion demo-sec" id="demo">
+  <h2>Try it here</h2>
+  <p class="sub">This is the real panel with sample designs. Try the grid, Fit to artboard, sets and copies, and see the result on the artboard. Nothing is uploaded and you do not need Illustrator.</p>
+  <div class="demo">
+    <div class="demo-marco">
+    <div class="demo-ventana" data-tono="negro" style="width:940px">
+      <div class="demo-pestana">
+        <b>GridNest</b><span class="demo-vivo">Live demo · try any control</span>
+        <span class="demo-tonos" role="group" aria-label="Interface color"><button type="button" data-tono="negro" aria-pressed="true" title="Dark" aria-label="Dark"></button><button type="button" data-tono="gris-oscuro" aria-pressed="false" title="Medium dark" aria-label="Medium dark"></button><button type="button" data-tono="gris-claro" aria-pressed="false" title="Medium light" aria-label="Medium light"></button><button type="button" data-tono="casi-blanco" aria-pressed="false" title="Light" aria-label="Light"></button></span>
+        <button type="button" class="demo-boton" data-accion="numeros" aria-pressed="false">Hide numbers</button>
+        <button type="button" class="demo-boton" data-accion="reiniciar" title="Clears the sheet and keeps the sticker list">Reset demo</button>
+        <button type="button" class="demo-nat" aria-label="Panel menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><div class="demo-menu" hidden><button type="button">GridNest settings…</button></div>
+      </div>
+      <div class="demo-cuerpo"><div class="demo-mesa" aria-label="Illustrator artboard with the result"></div>
+      <iframe title="GridNest panel, live demo" data-src="../gridnest/demo/panel.html" style="height:640px;width:334px;margin-left:-14px"></iframe></div>
+      <p class="demo-carga">Loading the panel…</p>
+    </div>
+    </div>
+    <p class="demo-pie">Click a number in the demo, or below, to see what each control does.</p>
+    <figure class="demo-foto"><img src="../gridnest/img/en/1.png" width="1360" height="800" alt="GridNest" loading="lazy"><figcaption>The live demo needs a wider screen. Open this page on a computer to try it.</figcaption></figure>
+  </div>
+  <ol class="leyenda" aria-label="Controls of the demo">
+    <li><button type="button" data-n="1" aria-pressed="false"><span class="num">1</span><span><strong>Tabs</strong>Grid repeats a design in rows and columns, Sets splits your pieces into sets, and Repeat makes copies in one direction.</span></button></li>
+    <li><button type="button" data-n="2" aria-pressed="false"><span class="num">2</span><span><strong>Preview</strong>A quick sketch of what will be created with the current values, before you click.</span></button></li>
+    <li><button type="button" data-n="3" aria-pressed="false"><span class="num">3</span><span><strong>Rows and columns</strong>How many pieces across and down. Click the icon of a field to match it with its pair.</span></button></li>
+    <li><button type="button" data-n="4" aria-pressed="false"><span class="num">4</span><span><strong>Gap</strong>Space between rows and between columns. Type sums and other units, such as 1+0.5in.</span></button></li>
+    <li><button type="button" data-n="5" aria-pressed="false"><span class="num">5</span><span><strong>Align and measure</strong>Where the grid goes on the artboard, and whether the piece is measured by its visible or geometric edge.</span></button></li>
+    <li><button type="button" data-n="6" aria-pressed="false"><span class="num">6</span><span><strong>Margins</strong>Space that stays empty around the artboard. Fit to artboard only fills inside it.</span></button></li>
+    <li><button type="button" data-n="7" aria-pressed="false"><span class="num">7</span><span><strong>Crop marks</strong>Length, weight (always in points) and distance. Absolute: only outside the grid. Relative: around each piece.</span></button></li>
+    <li><button type="button" data-n="8" aria-pressed="false"><span class="num">8</span><span><strong>Mark color</strong>CMYK or RGB values, or pick it with Illustrator’s color picker.</span></button></li>
+    <li><button type="button" data-n="9" aria-pressed="false"><span class="num">9</span><span><strong>Group</strong>What ends up grouped: only the marks, only the pieces, everything, or nothing.</span></button></li>
+    <li><button type="button" data-n="10" aria-pressed="false"><span class="num">10</span><span><strong>Rotate to fit more</strong>With Fit to artboard, turns the design 90° only when that way more pieces fit.</span></button></li>
+    <li><button type="button" data-n="11" aria-pressed="false"><span class="num">11</span><span><strong>Create and Fit to artboard</strong>Create makes the grid with your rows and columns; Fit to artboard works out how many fit on the artboard. One Undo removes it all.</span></button></li>
+    <li><button type="button" data-n="12" aria-pressed="false"><span class="num">12</span><span><strong>Sets: rows and columns</strong>How many sets across and down: 2 × 2 makes 4 sets. Your selected pieces are shared out among them, in reading order.</span></button></li>
+    <li><button type="button" data-n="13" aria-pressed="false"><span class="num">13</span><span><strong>Piece size and spacing</strong>The size of each piece by its longest side (0 keeps it as is) and the space between pieces inside each set.</span></button></li>
+    <li><button type="button" data-n="14" aria-pressed="false"><span class="num">14</span><span><strong>One artboard per set</strong>Each set gets its own artboard, with its bleed, the space between artboards and its name (prefix, name and suffix; $ becomes the set number).</span></button></li>
+    <li><button type="button" data-n="15" aria-pressed="false"><span class="num">15</span><span><strong>Create and Align</strong>Create shares your pieces out into the sets. Align puts each set back in the center of its artboard, or in rows and columns if there are no artboards.</span></button></li>
+    <li><button type="button" data-n="16" aria-pressed="false"><span class="num">16</span><span><strong>Reference point</strong>Which way the copies go. Relative: one after another, with X and Y as the free space. Absolute: X and Y measured from the artboard.</span></button></li>
+    <li><button type="button" data-n="17" aria-pressed="false"><span class="num">17</span><span><strong>Number of copies</strong>How many copies to make. With 0 the object is only moved. Apply to each object repeats every selected object on its own.</span></button></li>
+    <li><button type="button" data-n="18" aria-pressed="false"><span class="num">18</span><span><strong>Ghost copies</strong>See-through, temporary copies: they are replaced when you apply again, until you like the result.</span></button></li>
+    <li><button type="button" data-n="19" aria-pressed="false"><span class="num">19</span><span><strong>Apply and Apply to copies</strong>Apply makes the copies with the current values. Apply to copies redoes the last copies with the new values, from the same original.</span></button></li>
+  </ol>
+  <script type="application/json" id="demo-datos">{"ancho":940,"alto":640,"minimo":0.6,"flexible":0,"altoMin":0,"margen":14,"clave":"gridnest-dev","pista":"Click a number in the demo, or below, to see what each control does.","textos":{"ocultar":"Hide numbers","mostrar":"Show numbers","de":"{0} of {1}"},"marcas":[{"sel":"#tabs","pos":"izq","t":"Tabs","d":"Grid repeats a design in rows and columns, Sets splits your pieces into sets, and Repeat makes copies in one direction."},{"sel":"#pv","pos":"izq","t":"Preview","d":"A quick sketch of what will be created with the current values, before you click."},{"sel":"[data-k=\"rows\"]","pos":"izq","si":"[data-tab=\"grid\"][aria-selected=\"true\"]","ir":"[data-tab=\"grid\"]","t":"Rows and columns","d":"How many pieces across and down. Click the icon of a field to match it with its pair."},{"sel":"[data-k=\"gy\"]","pos":"izq","si":"[data-tab=\"grid\"][aria-selected=\"true\"]","ir":"[data-tab=\"grid\"]","t":"Gap","d":"Space between rows and between columns. Type sums and other units, such as 1+0.5in."},{"sel":"[data-k=\"align\"]","pos":"izq","si":"[data-tab=\"grid\"][aria-selected=\"true\"]","ir":"[data-tab=\"grid\"]","t":"Align and measure","d":"Where the grid goes on the artboard, and whether the piece is measured by its visible or geometric edge."},{"sel":"details:has([data-k=\"margins\"])>summary","pos":"izq","si":"[data-tab=\"grid\"][aria-selected=\"true\"]","ir":"[data-tab=\"grid\"]","t":"Margins","d":"Space that stays empty around the artboard. Fit to artboard only fills inside it."},{"sel":"details:has([data-k=\"marks\"])>summary","pos":"izq","si":"[data-tab=\"grid\"][aria-selected=\"true\"]","ir":"[data-tab=\"grid\"]","t":"Crop marks","d":"Length, weight (always in points) and distance. Absolute: only outside the grid. Relative: around each piece."},{"sel":"[data-k=\"ctype\"]","pos":"izq","si":"[data-tab=\"grid\"][aria-selected=\"true\"]","ir":"[data-tab=\"grid\"]","t":"Mark color","d":"CMYK or RGB values, or pick it with Illustrator’s color picker."},{"sel":"details:has([data-k=\"group\"])>summary","pos":"izq","si":"[data-tab=\"grid\"][aria-selected=\"true\"]","ir":"[data-tab=\"grid\"]","t":"Group","d":"What ends up grouped: only the marks, only the pieces, everything, or nothing."},{"sel":":is(label,summary):has([data-k=\"turn\"])","pos":"izq","si":"[data-tab=\"grid\"][aria-selected=\"true\"]","ir":"[data-tab=\"grid\"]","t":"Rotate to fit more","d":"With Fit to artboard, turns the design 90° only when that way more pieces fit."},{"sel":"#acts","pos":"izq","si":"[data-tab=\"grid\"][aria-selected=\"true\"]","ir":"[data-tab=\"grid\"]","t":"Create and Fit to artboard","d":"Create makes the grid with your rows and columns; Fit to artboard works out how many fit on the artboard. One Undo removes it all."},{"sel":"[data-k=\"rows\"]","pos":"izq","si":"[data-tab=\"sets\"][aria-selected=\"true\"]","ir":"[data-tab=\"sets\"]","t":"Sets: rows and columns","d":"How many sets across and down: 2 × 2 makes 4 sets. Your selected pieces are shared out among them, in reading order."},{"sel":"[data-k=\"piece\"]","pos":"izq","si":"[data-tab=\"sets\"][aria-selected=\"true\"]","ir":"[data-tab=\"sets\"]","t":"Piece size and spacing","d":"The size of each piece by its longest side (0 keeps it as is) and the space between pieces inside each set."},{"sel":":is(label,summary):has([data-k=\"board\"])","pos":"izq","si":"[data-tab=\"sets\"][aria-selected=\"true\"]","ir":"[data-tab=\"sets\"]","t":"One artboard per set","d":"Each set gets its own artboard, with its bleed, the space between artboards and its name (prefix, name and suffix; $ becomes the set number)."},{"sel":"#acts","pos":"izq","si":"[data-tab=\"sets\"][aria-selected=\"true\"]","ir":"[data-tab=\"sets\"]","t":"Create and Align","d":"Create shares your pieces out into the sets. Align puts each set back in the center of its artboard, or in rows and columns if there are no artboards."},{"sel":".nine","pos":"izq","si":"[data-tab=\"rep\"][aria-selected=\"true\"]","ir":"[data-tab=\"rep\"]","t":"Reference point","d":"Which way the copies go. Relative: one after another, with X and Y as the free space. Absolute: X and Y measured from the artboard."},{"sel":"[data-k=\"copies\"]","pos":"izq","si":"[data-tab=\"rep\"][aria-selected=\"true\"]","ir":"[data-tab=\"rep\"]","t":"Number of copies","d":"How many copies to make. With 0 the object is only moved. Apply to each object repeats every selected object on its own."},{"sel":":is(label,summary):has([data-k=\"ghost\"])","pos":"izq","si":"[data-tab=\"rep\"][aria-selected=\"true\"]","ir":"[data-tab=\"rep\"]","t":"Ghost copies","d":"See-through, temporary copies: they are replaced when you apply again, until you like the result."},{"sel":"#acts","pos":"izq","si":"[data-tab=\"rep\"][aria-selected=\"true\"]","ir":"[data-tab=\"rep\"]","t":"Apply and Apply to copies","d":"Apply makes the copies with the current values. Apply to copies redoes the last copies with the new values, from the same original."}],"bloqueos":[{"sel":"[data-m=\"exp\"],[data-m=\"imp\"]","m":"This works inside Illustrator, with your own files."}]}</script>
+  <script src="../gridnest/demo/disenos.js"></script>
+  <script src="../gridnest/demo/preparar.js"></script>
+  <script src="../demo.js"></script>
+</section>
+
+<section class="seccion" id="funciones">
+  <h2>Key features</h2>
+  <ol class="funciones">
+    <li><span class="func-n">01</span><h3>Grids in one click</h3><p>Rows, columns and gap: your design repeated exactly, ready to print.</p></li>
+    <li><span class="func-n">02</span><h3>Fit to artboard</h3><p>Works out how many pieces fit inside the margins and fills the sheet.</p></li>
+    <li><span class="func-n">03</span><h3>Rotate to fit more</h3><p>Turns the design 90° only when that way more pieces fit.</p></li>
+    <li><span class="func-n">04</span><h3>Crop marks</h3><p>Around the grid or around each piece, in the size, stroke and color you choose.</p></li>
+    <li><span class="func-n">05</span><h3>Numbered sets</h3><p>Splits your pieces into sets, each on its own named artboard.</p></li>
+    <li><span class="func-n">06</span><h3>Repeat an object</h3><p>Copies in any direction with the distance you set, and you can redo the last ones.</p></li>
+    <li><span class="func-n">07</span><h3>Units and sums</h3><p>Inches, millimeters and more. Type sums such as 1+0.5in in any field.</p></li>
+    <li><span class="func-n">08</span><h3>Presets</h3><p>Save your values, and export or import them to use on another computer.</p></li>
+  </ol>
+</section>
+
+<section class="seccion" id="galeria">
   <div class="titulo-fila"><h2>At a glance</h2><div class="flechas"><button type="button" data-paso="-1" aria-label="Previous">←</button><button type="button" data-paso="1" aria-label="Next">→</button></div></div>
   <div class="carrusel" tabindex="0">
     <figure class="foto"><a href="../gridnest/img/en/1.png"><img src="../gridnest/img/en/1.png" width="1360" height="800" alt="GridNest 1/5"></a></figure>
@@ -52,19 +113,93 @@
   </div>
 </section>
 
-<section class="seccion guia" id="guia">
-  <h2>Step-by-step guide</h2>
-  <div class="texto"><h2>Open the panel</h2><p>Restart Illustrator after installing. Open Window &gt; Extensions &gt; GridNest.</p><p>To change the language or unit, open the panel menu (≡, at the right of the GridNest tab) and choose “GridNest settings…”.</p><h2>Make a grid</h2><p>Select your artwork. In the Grid tab, set the rows, columns and spacing, then click Create.</p><p>To fill the page, click Fit to artboard. GridNest works out how many pieces fit within the margins. Turn on Crop marks to add them.</p><figure><a href="../gridnest/img/guia/en/1-grid.png"><img src="../gridnest/img/guia/en/1-grid.png" width="1360" height="800" loading="lazy" alt="Grid tab: separate spacing, crop marks outside the grid or on each piece, mark style, alignment and grouping."></a></figure><p>If you turn on Rotate to fit more, GridNest rotates the design 90° only when more pieces will fit.</p><p>Above 500 copies, GridNest asks you to click again to confirm. The limit is 2000. One Undo removes the whole grid.</p><figure><a href="../gridnest/img/guia/en/2-fit.png"><img src="../gridnest/img/guia/en/2-fit.png" width="1360" height="800" loading="lazy" alt="Fit to artboard: rotate to fit more, margins, room for crop marks, any size, measure by, and up to 2000 copies."></a></figure><h2>Make sets</h2><p>Select all the pieces. In the Sets tab, the rows and columns set how many sets you get: 2 × 2 makes 4. Click Create.</p><p>You need at least one object per set. Group the parts of each piece first.</p><p>Pieces are numbered from left to right and from top to bottom. Turn on Random order to mix them.</p><p>If you move a set, select all the sets and click Align to center each one on its artboard.</p><figure><a href="../gridnest/img/guia/en/3-sets.png"><img src="../gridnest/img/guia/en/3-sets.png" width="1360" height="800" loading="lazy" alt="Sets tab: reading or random order, one artboard per set, automatic names, bleed and same size for all."></a></figure><h2>Repeat an object</h2><p>Select it. In the Repeat tab, choose the direction with the reference point, then set the distance and the number of copies. Click Apply.</p><p>To change the last copies, edit the values and click Apply to copies.</p><figure><a href="../gridnest/img/guia/en/4-repeat.png"><img src="../gridnest/img/guia/en/4-repeat.png" width="1360" height="800" loading="lazy" alt="Repeat tab: eight directions, exact gap, X and Y offset, each object on its own, changing the last copies and ghost copies."></a></figure><h2>Save your settings</h2><p>In the menu at the top right, save your values as a preset. You can also export presets to a file and import them on another computer.</p><h2>Shortcuts in the fields</h2><p>Up and Down arrows change the value. Hold Shift for bigger steps or Ctrl for smaller ones.</p><p>Press Enter or click anywhere else to accept a value. Press Esc to cancel it.</p><p>You can type sums and other units, such as 2cm+3mm. Line weight is always in points.</p><p>Click the icon of a field to match its pair, such as rows and columns.</p><figure><a href="../gridnest/img/guia/en/5-workflow.png"><img src="../gridnest/img/guia/en/5-workflow.png" width="1360" height="800" loading="lazy" alt="Everyday work: Illustrator interface colors, 10 units, sums, presets, matching fields, and arrow keys and wheel."></a></figure><h2>If something does not work</h2><p>Nothing is selected: select an object with the Selection tool. If you are editing text, finish editing first.</p><p>The panel is not in the menu: restart Illustrator.</p><p>Still stuck? Write to <a href="mailto:procyonstudio0@gmail.com">procyonstudio0@gmail.com</a> with your Illustrator version and a screenshot.</p></div>
+<section class="seccion" id="primero">
+  <h2>Your first sheet in 5 steps</h2>
+  <p class="sub">You can follow steps 3 to 5 in the demo above.</p>
+  <ol class="primero">
+    <li><h3>Open the panel</h3><p>Open Window &gt; Extensions &gt; GridNest. If it is not there, restart Illustrator.</p></li>
+    <li><h3>Select your design</h3><p>With the Selection tool, select the piece you want to repeat, such as a 3.5 × 2 in business card.</p></li>
+    <li><h3>Set the gap and marks</h3><p>In the Grid tab, set the gap to 0.125 in and keep Crop marks on.</p></li>
+    <li><h3>Fill the sheet</h3><p>Click Fit to artboard. Turn on Rotate to fit more if the piece fits better turned.</p></li>
+    <li><h3>Print and cut</h3><p>GridNest leaves the grid and its crop marks on the artboard, ready to print and cut.</p></li>
+  </ol>
 </section>
 
-<section class="seccion enlaces">
-  <a href="privacy.html">Privacy policy</a>
-  <a href="terms.html">Terms of use</a>
-  <a href="../#plugins">All plugins</a>
+<section class="seccion guia" id="guia">
+  <h2>Step-by-step guide</h2>
+  <div class="texto"><h2>Open the panel</h2><p>Restart Illustrator after installing. Open Window &gt; Extensions &gt; GridNest.</p><p>To change the language or unit, open the panel menu (≡, at the right of the GridNest tab) and choose “GridNest settings…”.</p><h2>Make a grid</h2><p>Select your artwork. In the Grid tab, set the rows, columns and spacing, then click Create.</p><p>To fill the page, click Fit to artboard. GridNest works out how many pieces fit within the margins. Turn on Crop marks to add them.</p><figure><a href="../gridnest/img/guia/en/1-grid.png"><img src="../gridnest/img/guia/en/1-grid.png" width="1360" height="800" loading="lazy" alt="Grid tab: separate spacing, crop marks outside the grid or on each piece, mark style, alignment and grouping."></a></figure><p>If you turn on Rotate to fit more, GridNest rotates the design 90° only when more pieces will fit.</p><p>Above 500 copies, GridNest asks you to click again to confirm. The limit is 2000. One Undo removes the whole grid.</p><figure><a href="../gridnest/img/guia/en/2-fit.png"><img src="../gridnest/img/guia/en/2-fit.png" width="1360" height="800" loading="lazy" alt="Fit to artboard: rotate to fit more, margins, room for crop marks, any size, measure by, and up to 2000 copies."></a></figure><h2>Make sets</h2><p>Select all the pieces. In the Sets tab, the rows and columns set how many sets you get: 2 × 2 makes 4. Click Create.</p><p>You need at least one object per set. Group the parts of each piece first.</p><p>Pieces are numbered from left to right and from top to bottom. Turn on Random order to mix them.</p><p>If you move a set, select all the sets and click Align to center each one on its artboard.</p><figure><a href="../gridnest/img/guia/en/3-sets.png"><img src="../gridnest/img/guia/en/3-sets.png" width="1360" height="800" loading="lazy" alt="Sets tab: reading or random order, one artboard per set, automatic names, bleed and same size for all."></a></figure><h2>Repeat an object</h2><p>Select it. In the Repeat tab, choose the direction with the reference point, then set the distance and the number of copies. Click Apply.</p><p>To change the last copies, edit the values and click Apply to copies.</p><figure><a href="../gridnest/img/guia/en/4-repeat.png"><img src="../gridnest/img/guia/en/4-repeat.png" width="1360" height="800" loading="lazy" alt="Repeat tab: eight directions, exact gap, X and Y offset, each object on its own, changing the last copies and ghost copies."></a></figure><h2>Save your settings</h2><p>In the menu at the top right, save your values as a preset. You can also export presets to a file and import them on another computer.</p></div>
 </section>
-<script>
-(function(){var c=document.querySelector('.carrusel');document.querySelectorAll('[data-paso]').forEach(function(b){b.addEventListener('click',function(){c.scrollBy({left:c.clientWidth*0.9*b.dataset.paso,behavior:'smooth'})})})})();
-</script>
+
+<section class="seccion" id="atajos">
+  <h2>Keyboard shortcuts</h2>
+  <table class="atajos">
+    <thead><tr><th scope="col">Keys</th><th scope="col">What it does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>↑</kbd><span class="sep">/</span><kbd>↓</kbd></td><td>Change the value of a field. Hold Shift for bigger steps or Ctrl for smaller ones.</td></tr>
+      <tr><td><kbd>Enter</kbd></td><td>Accept the value. Clicking anywhere else also accepts it.</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Go back to the previous value.</td></tr>
+      <tr><td><kbd>1+0.5in</kbd></td><td>Type sums and other units in any field. Line weight always goes in points.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="seccion" id="problemas">
+  <h2>Troubleshooting</h2>
+  <div class="acordeon">
+    <details><summary>Nothing is selected</summary><p>Select an object with the Selection tool. If you are editing text, finish first.</p></details>
+    <details><summary>It asks me to click again</summary><p>With more than 500 copies, GridNest asks you to click once more to confirm. The limit is 2000.</p></details>
+    <details><summary>Sets asks for more pieces</summary><p>You need at least one object per set: 2 × 2 sets need 4 pieces. Group the parts of each piece first.</p></details>
+    <details><summary>I moved a set</summary><p>Select all the sets and click Align: each one goes back to the center of its artboard.</p></details>
+    <details><summary>The panel is not in the menu</summary><p>Restart Illustrator. GridNest works with Illustrator 2027.</p></details>
+  </div>
+  <p class="ayuda-fin">Still stuck? Write to <a href="mailto:procyonstudio0@gmail.com">procyonstudio0@gmail.com</a> with your Illustrator version and a screenshot.</p>
+</section>
+
+<section class="seccion dos-col" id="compatibilidad">
+  <div>
+    <h2>Compatibility</h2>
+    <dl class="compat">
+      <div><dt>Adobe Illustrator</dt><dd>2027 (version 31)</dd></div>
+      <div><dt>System</dt><dd>Windows</dd></div>
+      <div><dt>Languages</dt><dd>English and Spanish</dd></div>
+      <div><dt>Units</dt><dd>in, mm, cm, pt and more</dd></div>
+      <div><dt>Line weight</dt><dd>Always in points</dd></div>
+    </dl>
+  </div>
+  <div id="novedades">
+    <h2>Release notes</h2>
+    <article class="version"><h3>1.0.0 <span>December 2026</span></h3><ul><li>First release.</li></ul></article>
+  </div>
+</section>
+
+<section class="final">
+  <span class="estrella-final"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 0 L18 10 L28 14 L18 18 L14 28 L10 18 L0 14 L10 10Z" fill="currentColor"/></svg></span>
+  <h2>Ready to fill every sheet in one click?</h2>
+  <p class="acciones centro"><span class="boton apagado" aria-disabled="true">Coming soon to Adobe Exchange</span><a class="boton secundario" href="#demo">Try it here</a></p>
+</section>
+
+<section class="seccion" id="mas">
+  <h2>More plugins</h2>
+  <div class="tarjetas dos">
+    <a class="tarjeta" href="../pinest/" style="--acento:#9BB9E2;--acento-fuerte:#3667AF">
+      <img class="tarjeta-foto" src="../pinest/img/en/1.png" width="1360" height="800" alt="" loading="lazy">
+      <div class="tarjeta-texto">
+        <div class="tarjeta-cabeza"><img class="icono" src="../pinest/img/icono.png" width="52" height="52" alt=""><div><span class="programa">Photoshop</span><h3>PiNest</h3></div></div>
+        <p>Place your designs on round button pin templates, add the border and export each pin ready to print, at real size and 300 ppi.</p>
+        <span class="mas">View plugin →</span>
+      </div>
+    </a>
+    <a class="tarjeta" href="../sticknest/" style="--acento:#8FE3B6;--acento-fuerte:#209B60">
+      <img class="tarjeta-foto" src="../sticknest/img/en/1.png" width="1360" height="800" alt="" loading="lazy">
+      <div class="tarjeta-texto">
+        <div class="tarjeta-cabeza"><img class="icono" src="../sticknest/img/icono.png" width="52" height="52" alt=""><div><span class="programa">Illustrator</span><h3>StickNest</h3></div></div>
+        <p>Nest your PNG stickers by their real outline to fit more on every sheet, and create the cut line automatically.</p>
+        <span class="mas">View plugin →</span>
+      </div>
+    </a>
+  </div>
+</section>
+
 </main>
 <footer class="pie"><div class="pie-dentro">
   <div class="pie-a">
@@ -77,7 +212,7 @@
     <a href="../sticknest/">StickNest</a>
     <a href="../#soporte">Support</a>
   </nav>
-  <p class="legal">© 2026 Procyon Studio. Adobe, Photoshop and Illustrator are trademarks of Adobe. Procyon Studio is not affiliated with Adobe.</p>
+  <p class="legal">© 2026 Procyon Studio. Adobe, Photoshop and Illustrator are trademarks of Adobe. Procyon Studio is not affiliated with Adobe. The code of this site and its demos belongs to Procyon Studio. It may not be copied or reused.</p>
 </div></footer>
 <script>
 document.querySelectorAll('[data-idioma]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('idioma',a.dataset.idioma)}catch(e){}})});

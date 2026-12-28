@@ -15,9 +15,7 @@
 <link rel="icon" href="../../img/simbolo.svg" type="image/svg+xml">
 <link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="../../img/simbolo-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap">
+<link rel="preload" href="../../fuentes/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../estilo.css">
 </head>
 <body>
@@ -31,17 +29,77 @@
   </nav>
 </div></header>
 <main id="contenido">
+<nav class="indice" aria-label="En esta página"><a href="#funciones">Funciones clave</a><a href="#galeria">De un vistazo</a><a href="#primero">Tu primera hoja en 5 pasos</a><a href="#guia">Guía paso a paso</a><a href="#atajos">Atajos de teclado</a><a href="#problemas">Si algo no funciona</a><a href="#compatibilidad">Compatibilidad</a></nav>
 
 <section class="cabecera">
   <img class="icono" src="../../sticknest/img/icono.png" width="104" height="104" alt="">
   <div>
     <h1>StickNest</h1>
     <p class="entrada"><strong>Plugin para Adobe Illustrator.</strong> Acomoda tus stickers PNG por su silueta real para que quepan más en cada hoja, y crea la línea de corte sola.</p>
-    <p class="acciones"><span class="boton apagado" aria-disabled="true">Pronto en Adobe Exchange</span><a class="boton secundario" href="#guia">Guía paso a paso</a></p>
+    <p class="acciones"><span class="boton apagado" aria-disabled="true">Pronto en Adobe Exchange</span></p>
   </div>
 </section>
 
-<section class="seccion">
+<section class="seccion demo-sec" id="demo">
+  <h2>Pruébalo aquí</h2>
+  <p class="sub">Es el panel real con diseños de ejemplo. Prueba el modo, el giro, Centrar y las hojas, y mira el resultado. No se sube nada y no necesitas Illustrator.</p>
+  <div class="demo">
+    <div class="demo-marco">
+    <div class="demo-ventana" data-tono="negro" style="width:940px">
+      <div class="demo-pestana">
+        <b>StickNest</b><span class="demo-vivo">Demo en vivo · prueba cualquier control</span>
+        <span class="demo-tonos" role="group" aria-label="Color de la interfaz"><button type="button" data-tono="negro" aria-pressed="true" title="Negro" aria-label="Negro"></button><button type="button" data-tono="gris-oscuro" aria-pressed="false" title="Gris oscuro" aria-label="Gris oscuro"></button><button type="button" data-tono="gris-claro" aria-pressed="false" title="Gris claro" aria-label="Gris claro"></button><button type="button" data-tono="casi-blanco" aria-pressed="false" title="Casi blanco" aria-label="Casi blanco"></button></span>
+        <button type="button" class="demo-boton" data-accion="numeros" aria-pressed="false">Ocultar números</button>
+        <button type="button" class="demo-boton" data-accion="reiniciar" title="Vacía la hoja y conserva la lista de stickers">Reiniciar demo</button>
+        <button type="button" class="demo-nat" aria-label="Menú del panel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><div class="demo-menu" hidden><button type="button">Configuración de StickNest…</button></div>
+      </div>
+      <div class="demo-cuerpo">
+      <iframe title="Panel de StickNest, demo en vivo" data-src="../../sticknest/demo/panel.html" style="height:871px"></iframe></div>
+      <p class="demo-carga">Cargando el panel…</p>
+    </div>
+    </div>
+    <p class="demo-pie">Toca un número en la demo, o aquí abajo, para ver qué hace cada control.</p>
+    <figure class="demo-foto"><img src="../../sticknest/img/es/1.png" width="1360" height="800" alt="StickNest" loading="lazy"><figcaption>La demo en vivo necesita una pantalla más ancha. Abre esta página en una computadora para probarla.</figcaption></figure>
+  </div>
+  <ol class="leyenda" aria-label="Controles de la demo">
+    <li><button type="button" data-n="1" aria-pressed="false"><span class="num">1</span><span><strong>Modo</strong>Ordenar solo acomoda los stickers. Ordenar + corte además crea la línea de corte y pide marcas de registro en cada hoja, salvo en rollo.</span></button></li>
+    <li><button type="button" data-n="2" aria-pressed="false"><span class="num">2</span><span><strong>Lista de stickers</strong>Pon el lado mayor y las copias de cada sticker. Con Ctrl o Shift eliges varios para cambiarlos juntos; Supr los quita y Ctrl+Z los devuelve.</span></button></li>
+    <li><button type="button" data-n="3" aria-pressed="false"><span class="num">3</span><span><strong>Agregar stickers</strong>Carpeta, archivos PNG o lo seleccionado en Illustrator. En esta demo están apagados: ya trae stickers de ejemplo.</span></button></li>
+    <li><button type="button" data-n="4" aria-pressed="false"><span class="num">4</span><span><strong>Duplicar y limpiar</strong>Duplicar usa la misma imagen en dos tamaños. La escoba vacía la lista para empezar otro trabajo.</span></button></li>
+    <li><button type="button" data-n="5" aria-pressed="false"><span class="num">5</span><span><strong>Hojas permitidas</strong>Las hojas que StickNest puede usar. Con dos tamaños también prueba lo que sobra en la más chica. El lápiz edita medida, márgenes, costo y, en Ordenar + corte, el registro.</span></button></li>
+    <li><button type="button" data-n="6" aria-pressed="false"><span class="num">6</span><span><strong>Nueva hoja</strong>Elige uno de tus presets o crea una hoja o un rollo a medida.</span></button></li>
+    <li><button type="button" data-n="7" aria-pressed="false"><span class="num">7</span><span><strong>Separación y giro</strong>El espacio mínimo entre stickers y cómo pueden girar: libre, cada 90° o sin girar.</span></button></li>
+    <li><button type="button" data-n="8" aria-pressed="false"><span class="num">8</span><span><strong>Búsqueda</strong>Cuánto tiempo busca un acomodo mejor: 10 s, 40 s o 3 min. Con más tiempo suelen caber más stickers.</span></button></li>
+    <li><button type="button" data-n="9" aria-pressed="false"><span class="num">9</span><span><strong>Simetría y centrar</strong>Simetría hace filas parejas cuando todas las piezas tienen la misma forma y tamaño. Centrar pone el acomodo en el medio de la hoja.</span></button></li>
+    <li><button type="button" data-n="10" aria-pressed="false"><span class="num">10</span><span><strong>Línea de corte</strong>Distancia desde el borde del sticker (negativa va hacia adentro) y suavizado. El suavizado solo redondea hacia afuera: el corte nunca queda más cerca que la distancia.</span></button></li>
+    <li><button type="button" data-n="11" aria-pressed="false"><span class="num">11</span><span><strong>Tinta plana y huecos</strong>La línea de corte va en su propia capa con la tinta plana que nombres, como CutContour. Ignorar huecos no corta los agujeros de adentro.</span></button></li>
+    <li><button type="button" data-n="12" aria-pressed="false"><span class="num">12</span><span><strong>Generar</strong>Busca el mejor acomodo. Mientras trabaja puedes pausar, o detener y quedarte con el mejor hasta ese momento.</span></button></li>
+    <li><button type="button" data-n="13" aria-pressed="false"><span class="num">13</span><span><strong>Vista de la hoja</strong>El resultado, sticker por sticker (con su línea de corte en Ordenar + corte). Las flechas pasan de una hoja a otra.</span></button></li>
+    <li><button type="button" data-n="14" aria-pressed="false"><span class="num">14</span><span><strong>Opciones y costo</strong>Cada forma de usar tus hojas, con cuántos caben, cuánto se aprovecha y el costo por sticker.</span></button></li>
+    <li><button type="button" data-n="15" aria-pressed="false"><span class="num">15</span><span><strong>Rellenar espacio</strong>Agrega copias de más en los huecos que quedan.</span></button></li>
+    <li><button type="button" data-n="16" aria-pressed="false"><span class="num">16</span><span><strong>Aplicar</strong>En Illustrator crea un documento nuevo con una mesa de trabajo por hoja, listo para imprimir (y para cortar, en Ordenar + corte).</span></button></li>
+  </ol>
+  <script type="application/json" id="demo-datos">{"ancho":940,"alto":871,"minimo":0.6,"flexible":0,"altoMin":0,"margen":0,"clave":"sticknest-dev","pista":"Toca un número en la demo, o aquí abajo, para ver qué hace cada control.","textos":{"ocultar":"Ocultar números","mostrar":"Mostrar números","de":"{0} de {1}"},"marcas":[{"sel":".modes","pos":"arriba","t":"Modo","d":"Ordenar solo acomoda los stickers. Ordenar + corte además crea la línea de corte y pide marcas de registro en cada hoja, salvo en rollo."},{"sel":"#items","pos":"izq","t":"Lista de stickers","d":"Pon el lado mayor y las copias de cada sticker. Con Ctrl o Shift eliges varios para cambiarlos juntos; Supr los quita y Ctrl+Z los devuelve."},{"sel":"#bdir","pos":"izq","t":"Agregar stickers","d":"Carpeta, archivos PNG o lo seleccionado en Illustrator. En esta demo están apagados: ya trae stickers de ejemplo."},{"sel":"#dup","pos":"abajo","t":"Duplicar y limpiar","d":"Duplicar usa la misma imagen en dos tamaños. La escoba vacía la lista para empezar otro trabajo."},{"sel":"#sheets","pos":"izq","t":"Hojas permitidas","d":"Las hojas que StickNest puede usar. Con dos tamaños también prueba lo que sobra en la más chica. El lápiz edita medida, márgenes, costo y, en Ordenar + corte, el registro."},{"sel":"#add","pos":"izq","t":"Nueva hoja","d":"Elige uno de tus presets o crea una hoja o un rollo a medida."},{"sel":"#gap","pos":"izq","t":"Separación y giro","d":"El espacio mínimo entre stickers y cómo pueden girar: libre, cada 90° o sin girar."},{"sel":"#effort","pos":"izq","t":"Búsqueda","d":"Cuánto tiempo busca un acomodo mejor: 10 s, 40 s o 3 min. Con más tiempo suelen caber más stickers."},{"sel":".pair:has(#sym)","pos":"izq","t":"Simetría y centrar","d":"Simetría hace filas parejas cuando todas las piezas tienen la misma forma y tamaño. Centrar pone el acomodo en el medio de la hoja."},{"sel":"#off","pos":"izq","t":"Línea de corte","d":"Distancia desde el borde del sticker (negativa va hacia adentro) y suavizado. El suavizado solo redondea hacia afuera: el corte nunca queda más cerca que la distancia."},{"sel":"#ink","pos":"izq","t":"Tinta plana y huecos","d":"La línea de corte va en su propia capa con la tinta plana que nombres, como CutContour. Ignorar huecos no corta los agujeros de adentro."},{"sel":"#go","pos":"izq","t":"Generar","d":"Busca el mejor acomodo. Mientras trabaja puedes pausar, o detener y quedarte con el mejor hasta ese momento."},{"sel":"#cv","pos":"izq","t":"Vista de la hoja","d":"El resultado, sticker por sticker (con su línea de corte en Ordenar + corte). Las flechas pasan de una hoja a otra."},{"sel":"#plans","pos":"izq","t":"Opciones y costo","d":"Cada forma de usar tus hojas, con cuántos caben, cuánto se aprovecha y el costo por sticker."},{"sel":"#fill","pos":"arriba","t":"Rellenar espacio","d":"Agrega copias de más en los huecos que quedan."},{"sel":"#apply","pos":"arriba","t":"Aplicar","d":"En Illustrator crea un documento nuevo con una mesa de trabajo por hoja, listo para imprimir (y para cortar, en Ordenar + corte)."}],"bloqueos":[{"sel":"#bdir,#bpng,#start","m":"En Illustrator esto agrega tus propios PNG. La demo usa stickers de ejemplo."},{"sel":"#bsel","m":"En Illustrator esto agrega los objetos que tengas seleccionados."},{"sel":"#apply","m":"En Illustrator, Aplicar crea un documento nuevo con una mesa de trabajo por hoja."},{"sel":"#exp,#imp,#rec","m":"Esto funciona dentro de Illustrator, con tus propios archivos."},{"sel":"drop","m":"En Illustrator puedes soltar aquí PNG o carpetas. La demo usa stickers de ejemplo."}]}</script>
+  <script src="../../sticknest/demo/disenos.js"></script>
+  <script src="../../sticknest/demo/preparar.js"></script>
+  <script src="../../demo.js"></script>
+</section>
+
+<section class="seccion" id="funciones">
+  <h2>Funciones clave</h2>
+  <ol class="funciones">
+    <li><span class="func-n">01</span><h3>Acomoda por la silueta real</h3><p>Cada sticker encaja por su forma, no por su caja, y caben más en cada hoja.</p></li>
+    <li><span class="func-n">02</span><h3>Línea de corte hecha sola</h3><p>Distancia, suavizado y huecos, en su propia capa con la tinta plana de tu plotter.</p></li>
+    <li><span class="func-n">03</span><h3>Dos modos</h3><p>Solo ordenar, u ordenar + corte con las marcas de registro dentro de la hoja.</p></li>
+    <li><span class="func-n">04</span><h3>Hojas, rollos y costo</h3><p>Permite varios tamaños y compara el costo de cada opción, por hoja y por sticker.</p></li>
+    <li><span class="func-n">05</span><h3>Giro libre</h3><p>Los stickers giran en cualquier ángulo para cerrar los huecos, o cada 90° si prefieres.</p></li>
+    <li><span class="func-n">06</span><h3>Rellenar espacio</h3><p>Agrega copias de más en los huecos que sobran con un clic.</p></li>
+    <li><span class="func-n">07</span><h3>Unidades y cuentas</h3><p>Centímetros, pulgadas y más. Escribe sumas como 10+5.5cm en cualquier casilla.</p></li>
+    <li><span class="func-n">08</span><h3>Recupera tu último trabajo</h3><p>Si se cierra Illustrator, vuelven tus stickers, hojas y acomodo.</p></li>
+  </ol>
+</section>
+
+<section class="seccion" id="galeria">
   <div class="titulo-fila"><h2>De un vistazo</h2><div class="flechas"><button type="button" data-paso="-1" aria-label="Anterior">←</button><button type="button" data-paso="1" aria-label="Siguiente">→</button></div></div>
   <div class="carrusel" tabindex="0">
     <figure class="foto"><a href="../../sticknest/img/es/1.png"><img src="../../sticknest/img/es/1.png" width="1360" height="800" alt="StickNest 1/5"></a></figure>
@@ -52,19 +110,98 @@
   </div>
 </section>
 
-<section class="seccion guia" id="guia">
-  <h2>Guía paso a paso</h2>
-  <div class="texto"><h2>Abrir el panel</h2><p>Reinicia Illustrator después de instalar. Abre Ventana &gt; Extensiones &gt; StickNest.</p><p>Para cambiar el idioma, la unidad o la moneda, pulsa ≡ en la pestaña del panel y elige Configuración de StickNest… Se cierra al sacar el puntero del panel o al hacer clic fuera.</p><h2>Agregar tus stickers</h2><p>Pulsa PNG o Carpeta, arrastra archivos al panel, o selecciona objetos en Illustrator y pulsa Selección. Los botones son iconos: deja el puntero encima para ver su nombre.</p><p>Usa PNG con fondo transparente: sin él, el sticker se toma como un rectángulo.</p><p>Pon el lado mayor y las copias de cada sticker. Con Ctrl o Mayús eliges varios y los cambias juntos.</p><p>Para usar la misma imagen en dos tamaños, elígela y pulsa Duplicar. Para quitar stickers de la lista, elígelos y pulsa Supr. Ctrl+Z los devuelve. La brocha lo limpia todo para empezar otro trabajo.</p><figure><a href="../../sticknest/img/guia/es/1-stickers.png"><img src="../../sticknest/img/guia/es/1-stickers.png" width="1360" height="800" loading="lazy" alt="Agregar stickers: PNG, carpeta o selección, medida, copias, duplicar, quitar y deshacer."></a></figure><h2>Elegir las hojas</h2><p>Pulsa Nueva hoja para usar un preset o crear una hoja personalizada. Con el lápiz cambias su medida, márgenes y costo.</p><p>Si permites dos tamaños, StickNest también prueba lo que sobra en el menor y muestra el costo de cada opción.</p><p>En Ordenar + corte, cada hoja necesita sus marcas de registro, salvo los rollos. Pulsa el lápiz y luego Añadir registro, y elige un PDF o PNG que solo tenga las marcas, con la misma medida que la hoja.</p><figure><a href="../../sticknest/img/guia/es/2-sheets.png"><img src="../../sticknest/img/guia/es/2-sheets.png" width="1360" height="800" loading="lazy" alt="Hojas: presets, márgenes, marcas de registro, dos tamaños, costo y rollos."></a></figure><h2>Generar y aplicar</h2><p>Pulsa Generar. Puedes pausar, o detener y quedarte con el mejor acomodo hasta el momento.</p><p>Rellenar espacio agrega copias extra en los huecos. Aplicar crea un documento nuevo con una mesa de trabajo por hoja.</p><p>En el modo Ordenar + corte, la línea de corte va en su propia capa, con la tinta plana que elijas.</p><figure><a href="../../sticknest/img/guia/es/3-arrange.png"><img src="../../sticknest/img/guia/es/3-arrange.png" width="1360" height="800" loading="lazy" alt="Acomodo: por silueta, separación, giro, búsqueda, simetría y rellenar."></a></figure><figure><a href="../../sticknest/img/guia/es/4-cut-line.png"><img src="../../sticknest/img/guia/es/4-cut-line.png" width="1360" height="800" loading="lazy" alt="Línea de corte: desplazamiento, suavizado, huecos, tinta plana, capas y aplicar."></a></figure><h2>Atajos en las casillas</h2><p>Las flechas arriba y abajo cambian el valor. Con Mayús avanza más y con Ctrl, menos.</p><p>Puedes escribir fórmulas y otras unidades, como 4.25+4.25in. Enter acepta el valor y Esc lo cancela.</p><h2>Recuperar tu último trabajo</h2><p>Si se cierra el panel o Illustrator, pulsa ≡ en la pestaña del panel, elige Configuración de StickNest… y pulsa Recuperar último trabajo. Los PNG deben seguir en la misma carpeta. Los objetos agregados con Selección hay que agregarlos otra vez.</p><figure><a href="../../sticknest/img/guia/es/5-everyday.png"><img src="../../sticknest/img/guia/es/5-everyday.png" width="1360" height="800" loading="lazy" alt="Trabajo diario: colores, unidades, cuentas, costos, presets y recuperar."></a></figure><h2>Si algo no funciona</h2><p>Una pieza no cabe: revisa su medida, los márgenes y la separación.</p><p>La simetría no se aplica: todas las piezas deben tener la misma forma y tamaño.</p><p>El panel no sale en el menú: reinicia Illustrator.</p><p>¿Sigue sin funcionar? Escribe a <a href="mailto:procyonstudio0@gmail.com">procyonstudio0@gmail.com</a> con tu versión de Illustrator y una captura.</p></div>
+<section class="seccion" id="primero">
+  <h2>Tu primera hoja en 5 pasos</h2>
+  <p class="sub">Los pasos 3 a 5 los puedes seguir en la demo de arriba.</p>
+  <ol class="primero">
+    <li><h3>Abre el panel</h3><p>Abre Ventana &gt; Extensiones &gt; StickNest. Si no está, reinicia Illustrator.</p></li>
+    <li><h3>Agrega tus stickers</h3><p>Pulsa PNG y elige tus archivos con fondo transparente. Pon el lado mayor en 6.5 cm y 5 copias.</p></li>
+    <li><h3>Elige la hoja</h3><p>En Hojas permitidas deja 12×18, o pulsa Nueva hoja y elige otra medida.</p></li>
+    <li><h3>Ajusta el corte</h3><p>En Ordenar + corte, pon la distancia en 0.2 cm, el suavizado en Medio y la tinta plana de tu plotter, como CutContour.</p></li>
+    <li><h3>Genera y aplica</h3><p>Pulsa Generar, revisa la hoja y pulsa Aplicar. Illustrator abre un documento nuevo, listo para imprimir y cortar.</p></li>
+  </ol>
 </section>
 
-<section class="seccion enlaces">
-  <a href="privacy.html">Política de privacidad</a>
-  <a href="terms.html">Términos de uso</a>
-  <a href="../../es/#plugins">Todos los plugins</a>
+<section class="seccion guia" id="guia">
+  <h2>Guía paso a paso</h2>
+  <div class="texto"><h2>Abrir el panel</h2><p>Reinicia Illustrator después de instalar. Abre Ventana &gt; Extensiones &gt; StickNest.</p><p>Para cambiar el idioma, la unidad o la moneda, pulsa ≡ en la pestaña del panel y elige Configuración de StickNest… Se cierra al sacar el puntero del panel o al hacer clic fuera.</p><h2>Agregar tus stickers</h2><p>Pulsa PNG o Carpeta, arrastra archivos al panel, o selecciona objetos en Illustrator y pulsa Selección. Los botones son iconos: deja el puntero encima para ver su nombre.</p><p>Usa PNG con fondo transparente: sin él, el sticker se toma como un rectángulo.</p><p>Pon el lado mayor y las copias de cada sticker. Con Ctrl o Shift eliges varios y los cambias juntos.</p><p>Para usar la misma imagen en dos tamaños, elígela y pulsa Duplicar. Para quitar stickers de la lista, elígelos y pulsa Supr. Ctrl+Z los devuelve. La brocha lo limpia todo para empezar otro trabajo.</p><figure><a href="../../sticknest/img/guia/es/1-stickers.png"><img src="../../sticknest/img/guia/es/1-stickers.png" width="1360" height="800" loading="lazy" alt="Agregar stickers: PNG, carpeta o selección, medida, copias, duplicar, quitar y deshacer."></a></figure><h2>Elegir las hojas</h2><p>Pulsa Nueva hoja para usar un preset o crear una hoja personalizada. Con el lápiz cambias su medida, márgenes y costo.</p><p>Si permites dos tamaños, StickNest también prueba lo que sobra en el menor y muestra el costo de cada opción.</p><p>En Ordenar + corte, cada hoja necesita sus marcas de registro, salvo los rollos. Pulsa el lápiz y luego Añadir registro, y elige un PDF o PNG que solo tenga las marcas, con la misma medida que la hoja.</p><figure><a href="../../sticknest/img/guia/es/2-sheets.png"><img src="../../sticknest/img/guia/es/2-sheets.png" width="1360" height="800" loading="lazy" alt="Hojas: presets, márgenes, marcas de registro, dos tamaños, costo y rollos."></a></figure><h2>Generar y aplicar</h2><p>Pulsa Generar. Puedes pausar, o detener y quedarte con el mejor acomodo hasta el momento.</p><p>Rellenar espacio agrega copias extra en los huecos. Aplicar crea un documento nuevo con una mesa de trabajo por hoja.</p><p>En el modo Ordenar + corte, la línea de corte va en su propia capa, con la tinta plana que elijas.</p><figure><a href="../../sticknest/img/guia/es/3-arrange.png"><img src="../../sticknest/img/guia/es/3-arrange.png" width="1360" height="800" loading="lazy" alt="Acomodo: por silueta, separación, giro, búsqueda, simetría y rellenar."></a></figure><figure><a href="../../sticknest/img/guia/es/4-cut-line.png"><img src="../../sticknest/img/guia/es/4-cut-line.png" width="1360" height="800" loading="lazy" alt="Línea de corte: desplazamiento, suavizado, huecos, tinta plana, capas y aplicar."></a></figure><h2>Recuperar tu último trabajo</h2><p>Si se cierra el panel o Illustrator, pulsa ≡ en la pestaña del panel, elige Configuración de StickNest… y pulsa Recuperar último trabajo. Los PNG deben seguir en la misma carpeta. Los objetos agregados con Selección hay que agregarlos otra vez.</p><figure><a href="../../sticknest/img/guia/es/5-everyday.png"><img src="../../sticknest/img/guia/es/5-everyday.png" width="1360" height="800" loading="lazy" alt="Trabajo diario: colores, unidades, cuentas, costos, presets y recuperar."></a></figure></div>
 </section>
-<script>
-(function(){var c=document.querySelector('.carrusel');document.querySelectorAll('[data-paso]').forEach(function(b){b.addEventListener('click',function(){c.scrollBy({left:c.clientWidth*0.9*b.dataset.paso,behavior:'smooth'})})})})();
-</script>
+
+<section class="seccion" id="atajos">
+  <h2>Atajos de teclado</h2>
+  <table class="atajos">
+    <thead><tr><th scope="col">Teclas</th><th scope="col">Qué hace</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>↑</kbd><span class="sep">/</span><kbd>↓</kbd></td><td>Cambia el valor de una casilla. Con Shift avanza más y con Ctrl, menos.</td></tr>
+      <tr><td><kbd>Enter</kbd></td><td>Acepta el valor. Un clic en cualquier otro lado, también en Illustrator, lo acepta igual.</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Vuelve al valor anterior.</td></tr>
+      <tr><td><kbd>10+5.5cm</kbd></td><td>Escribe sumas y otras unidades en cualquier casilla.</td></tr>
+      <tr><td><kbd>Ctrl</kbd><span class="sep">/</span><kbd>Shift</kbd></td><td>Mantenlas al hacer clic para elegir varios stickers y cambiarlos juntos.</td></tr>
+      <tr><td><kbd>Supr</kbd></td><td>Quita de la lista los stickers elegidos.</td></tr>
+      <tr><td><kbd>Ctrl</kbd><span class="sep">+</span><kbd>Z</kbd></td><td>Devuelve los stickers que quitaste.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="seccion" id="problemas">
+  <h2>Si algo no funciona</h2>
+  <div class="acordeon">
+    <details><summary>Una pieza no cabe</summary><p>Revisa su medida, los márgenes de la hoja y la separación. Tiene que caber dentro de la hoja con su línea de corte.</p></details>
+    <details><summary>Un sticker se acomoda como rectángulo</summary><p>El PNG no tiene fondo transparente. Expórtalo con transparencia y agrégalo otra vez.</p></details>
+    <details><summary>Aplicar y Rellenar están apagados</summary><p>Cambiaste algo después de generar. Pulsa Generar otra vez.</p></details>
+    <details><summary>Ordenar + corte pide registro</summary><p>Cada hoja necesita sus marcas de registro, salvo en rollo. Pulsa el lápiz, luego Añadir registro, y elige un PDF o PNG que solo tenga las marcas, del tamaño de la hoja.</p></details>
+    <details><summary>La simetría no se aplica</summary><p>Todas las piezas deben tener la misma forma y tamaño.</p></details>
+    <details><summary>Recuperar trae los stickers pero no el acomodo</summary><p>El acomodo solo vuelve si todos los PNG siguen en la misma carpeta y no cambiaron. Los objetos agregados con Selección hay que agregarlos otra vez.</p></details>
+    <details><summary>El panel no sale en el menú</summary><p>Reinicia Illustrator. StickNest funciona con Illustrator 2027.</p></details>
+  </div>
+  <p class="ayuda-fin">¿Sigue sin funcionar? Escribe a <a href="mailto:procyonstudio0@gmail.com">procyonstudio0@gmail.com</a> con tu versión de Illustrator y una captura.</p>
+</section>
+
+<section class="seccion dos-col" id="compatibilidad">
+  <div>
+    <h2>Compatibilidad</h2>
+    <dl class="compat">
+      <div><dt>Adobe Illustrator</dt><dd>2027 (versión 31)</dd></div>
+      <div><dt>Sistema</dt><dd>Windows</dd></div>
+      <div><dt>Idiomas</dt><dd>Español e inglés</dd></div>
+      <div><dt>Unidades</dt><dd>cm, mm, in, pt y más</dd></div>
+      <div><dt>Moneda</dt><dd>US$ y C$</dd></div>
+    </dl>
+  </div>
+  <div id="novedades">
+    <h2>Novedades</h2>
+    <article class="version"><h3>1.0.0 <span>Diciembre de 2026</span></h3><ul><li>Primera versión.</li></ul></article>
+  </div>
+</section>
+
+<section class="final">
+  <span class="estrella-final"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 0 L18 10 L28 14 L18 18 L14 28 L10 18 L0 14 L10 10Z" fill="currentColor"/></svg></span>
+  <h2>¿Listo para que te quepan más stickers en cada hoja?</h2>
+  <p class="acciones centro"><span class="boton apagado" aria-disabled="true">Pronto en Adobe Exchange</span><a class="boton secundario" href="#demo">Pruébalo aquí</a></p>
+</section>
+
+<section class="seccion" id="mas">
+  <h2>Más plugins</h2>
+  <div class="tarjetas dos">
+    <a class="tarjeta" href="../../es/pinest/" style="--acento:#9BB9E2;--acento-fuerte:#3667AF">
+      <img class="tarjeta-foto" src="../../pinest/img/es/1.png" width="1360" height="800" alt="" loading="lazy">
+      <div class="tarjeta-texto">
+        <div class="tarjeta-cabeza"><img class="icono" src="../../pinest/img/icono.png" width="52" height="52" alt=""><div><span class="programa">Photoshop</span><h3>PiNest</h3></div></div>
+        <p>Coloca tus diseños en plantillas de broches redondos, agrega el borde y exporta cada broche listo para imprimir, a tamaño real y a 300 ppp.</p>
+        <span class="mas">Ver plugin →</span>
+      </div>
+    </a>
+    <a class="tarjeta" href="../../es/gridnest/" style="--acento:#FFBE80;--acento-fuerte:#F39034">
+      <img class="tarjeta-foto" src="../../gridnest/img/es/1.png" width="1360" height="800" alt="" loading="lazy">
+      <div class="tarjeta-texto">
+        <div class="tarjeta-cabeza"><img class="icono" src="../../gridnest/img/icono.png" width="52" height="52" alt=""><div><span class="programa">Illustrator</span><h3>GridNest</h3></div></div>
+        <p>Repite tus diseños en cuadrículas exactas sobre la hoja, con marcas de corte y series numeradas, listas para imprimir y cortar.</p>
+        <span class="mas">Ver plugin →</span>
+      </div>
+    </a>
+  </div>
+</section>
+
 </main>
 <footer class="pie"><div class="pie-dentro">
   <div class="pie-a">
@@ -77,7 +214,7 @@
     <a href="../../es/sticknest/">StickNest</a>
     <a href="../../es/#soporte">Soporte</a>
   </nav>
-  <p class="legal">© 2026 Procyon Studio. Adobe, Photoshop e Illustrator son marcas de Adobe. Procyon Studio no está afiliado a Adobe.</p>
+  <p class="legal">© 2026 Procyon Studio. Adobe, Photoshop e Illustrator son marcas de Adobe. Procyon Studio no está afiliado a Adobe. El código de esta web y de sus demos es de Procyon Studio. No se permite copiarlo ni reutilizarlo.</p>
 </div></footer>
 <script>
 document.querySelectorAll('[data-idioma]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('idioma',a.dataset.idioma)}catch(e){}})});

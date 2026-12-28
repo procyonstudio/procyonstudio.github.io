@@ -1,3 +1,6 @@
+/* Outfit (títulos), en la propia web: fuentes/OFL.txt. Una sola letra variable para los pesos 600 a 800 */
+@font-face{font-family:Outfit;font-style:normal;font-weight:600 800;font-display:swap;src:url(fuentes/outfit-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Outfit;font-style:normal;font-weight:600 800;font-display:swap;src:url(fuentes/outfit-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 /* Procyon Studio: estilo de la web. Cielo azul noche, como las imágenes de la tienda. */
 :root{
   --noche:#0A1128; --fondo:#0E1834; --tarjeta:#12204A; --borde:#26375F; --borde-fuerte:#3A4D7A;
@@ -126,6 +129,7 @@ a,button{cursor:pointer}
 
 /* Página de plugin */
 .cabecera{display:flex;gap:36px;align-items:center;padding:80px 0 24px}
+.indice+.cabecera{padding-top:36px}
 .cabecera .icono{width:112px;height:112px;box-shadow:0 18px 40px rgb(0 0 0 / .45)}
 .cabecera h1{margin-bottom:12px}
 .titulo-fila{display:flex;justify-content:space-between;align-items:end;gap:16px}
@@ -162,8 +166,129 @@ a,button{cursor:pointer}
 .pie-b a:hover{color:var(--oro)}
 .legal{grid-column:1/-1;font-size:13px;margin:0}
 
+/* Índice de la página de plugin: una línea de texto bajo la barra del logo, separada por rayitas */
+.indice{display:flex;align-items:center;gap:0;overflow-x:auto;scrollbar-width:none;white-space:nowrap;padding:14px 0;border-bottom:1px solid var(--borde)}
+.indice::-webkit-scrollbar{display:none}
+.indice a{color:var(--tenue);text-decoration:none;font-size:14px;font-weight:600;padding:2px 16px;line-height:1.2}
+/* Siempre centrado; si no cabe, se desliza de lado sin cortar el primero */
+.indice a:first-child{margin-left:auto}
+.indice a:last-child{margin-right:auto}
+.indice a+a{border-left:1px solid var(--borde-fuerte)}
+.indice a:hover{color:var(--acento)}
+
+/* Demo en vivo: solo la ventana del panel, a su tamaño real, como en Illustrator.
+   La barra de la pestaña lleva «Demo en vivo», los tonos, ocultar números y reiniciar. */
+.demo-marco{overflow-x:auto;padding:4px 0 24px}
+.demo-ventana{position:relative;margin:0 auto;border-radius:8px;overflow:hidden;background:var(--dp);box-shadow:0 2px 6px rgb(0 0 0 / .3),var(--sombra)}
+/* Tonos de Illustrator (los mismos de la muestra del plugin) */
+.demo-ventana[data-tono=negro]{--dt:#262626;--dp:#323232;--dx:#ECECEC;--dd:#B4B4B4;--dl:#4D4D4D;--dh:#3E3E3E}
+.demo-ventana[data-tono=gris-oscuro]{--dt:#424242;--dp:#535353;--dx:#F0F0F0;--dd:#C4C4C4;--dl:#6A6A6A;--dh:#5E5E5E}
+.demo-ventana[data-tono=gris-claro]{--dt:#A3A3A3;--dp:#B8B8B8;--dx:#161616;--dd:#363636;--dl:#878787;--dh:#C4C4C4}
+.demo-ventana[data-tono=casi-blanco]{--dt:#DCDCDC;--dp:#F0F0F0;--dx:#1C1C1C;--dd:#525252;--dl:#B0B0B0;--dh:#E6E6E6}
+.demo-pestana{position:relative;height:30px;display:flex;align-items:center;gap:8px;padding-right:2px;background:var(--dt);color:var(--dx);font:12px/1 "Segoe UI",system-ui,sans-serif}
+.demo-pestana b{align-self:stretch;display:flex;align-items:center;padding:0 12px;background:var(--dp)}
+.demo-vivo{color:var(--dd);margin-right:auto;white-space:nowrap}
+.demo-tonos{display:flex;gap:5px;margin-right:4px}
+.demo-tonos button{width:16px;height:16px;padding:0;border-radius:4px;border:1px solid var(--dl)}
+.demo-tonos [data-tono=negro]{background:#323232}.demo-tonos [data-tono=gris-oscuro]{background:#535353}
+.demo-tonos [data-tono=gris-claro]{background:#B8B8B8}.demo-tonos [data-tono=casi-blanco]{background:#F0F0F0}
+.demo-tonos [aria-pressed=true]{outline:2px solid #3B8AE6;outline-offset:1px}
+.demo-boton{height:22px;padding:0 10px;border-radius:4px;border:1px solid var(--dl);background:var(--dp);color:var(--dx);font:12px/1 "Segoe UI",system-ui,sans-serif;white-space:nowrap}
+.demo-boton:hover{background:var(--dh)}
+.demo-nat{width:28px;height:30px;border:0;background:none;color:inherit;display:grid;place-items:center}
+.demo-nat svg{width:14px;fill:none;stroke:currentColor;stroke-width:1.3}
+.demo-menu{position:absolute;right:4px;top:30px;z-index:2;background:var(--dp);border:1px solid #0006;box-shadow:0 4px 12px #0008}
+.demo-menu button{display:block;border:0;background:none;color:inherit;font:inherit;line-height:1;padding:7px 14px;white-space:nowrap}
+.demo-menu button:hover{background:#3B8AE6;color:#fff}
+.demo iframe{display:block;width:100%;border:0;background:var(--dp);transition:opacity .25s}
+/* Con mesa de trabajo (GridNest): la mesa a la izquierda y el panel a la derecha, como la vista en StickNest */
+.demo-cuerpo{display:flex;align-items:stretch}
+.demo-cuerpo iframe{flex:none;background:transparent}
+.demo-mesa{flex:1;min-width:0;display:grid;background:var(--dl0);color:var(--dd);border-right:1px solid #0005}
+.demo-mesa svg{width:100%;height:100%;display:block}
+.demo-ventana[data-tono=negro]{--dl0:#1E1E1E}.demo-ventana[data-tono=gris-oscuro]{--dl0:#3C3C3C}.demo-ventana[data-tono=gris-claro]{--dl0:#A8A8A8}.demo-ventana[data-tono=casi-blanco]{--dl0:#DADADA}
+.demo:not(.lista) .demo-mesa{opacity:0}
+.demo-carga{position:absolute;inset:30px 0 0;display:grid;place-items:center;margin:0;color:var(--dd);font-size:15px;pointer-events:none}
+.demo.lista .demo-carga{display:none}
+.demo:not(.lista) iframe{opacity:0}
+.num{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acento-fuerte);color:#fff;font:700 13px/1 "Segoe UI",system-ui,sans-serif}
+.demo-foto{display:none;margin:0}
+.demo-foto img{display:block;border-radius:10px;border:1px solid var(--borde-fuerte)}
+.demo-foto figcaption{margin-top:10px;color:var(--tenue);font-size:15px}
+.demo.chica .demo-marco,.demo.chica .demo-pie{display:none}
+.demo.chica .demo-foto{display:block}
+/* Lista de los números debajo de la demo: cada uno abre su globo en el panel */
+.demo-pie{max-width:720px;margin:0 auto 4px;text-align:center;color:var(--tenue);font-size:15px}
+.demo-pie p{margin:0 0 4px}
+/* La demo va pegada a la cabecera, para que la ventana se vea apenas se abre la página */
+.demo-sec{padding-top:8px}
+.demo-sec>h2,.demo-sec>.sub{text-align:center;margin-left:auto;margin-right:auto}
+.demo-sec>.sub{margin-bottom:24px}
+.cabecera:has(+ .demo-sec){padding-bottom:12px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.leyenda{list-style:none;margin:28px 0 0;padding:0;columns:2;column-gap:32px}
+.leyenda li[hidden]{display:none}
+.leyenda li{break-inside:avoid;border-top:1px solid var(--borde)}
+.leyenda button{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 8px;border:0;border-radius:8px;background:none;color:var(--tenue);font:inherit;font-size:15px;line-height:1.45}
+.leyenda strong{display:block;color:var(--blanco);font-size:16px}
+.leyenda button:hover{background:#ffffff08}
+.leyenda .num{box-shadow:0 2px 6px rgb(0 0 0 / .4);transition:transform .15s,box-shadow .15s}
+.leyenda button:hover .num{transform:scale(1.12);box-shadow:0 4px 12px rgb(0 0 0 / .55)}
+.leyenda button.activo{background:#ffffff12}
+.leyenda button.activo .num{background:var(--acento);color:var(--noche)}
+
+/* Funciones clave */
+.funciones{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:32px 24px}
+.funciones li{border-top:2px solid var(--borde-fuerte);padding-top:16px}
+.func-n{display:block;font:700 14px/1 Outfit,"Segoe UI",system-ui,sans-serif;color:var(--acento);letter-spacing:.06em;margin-bottom:12px}
+.funciones h3{font-size:19px;margin-bottom:8px}
+.funciones p{color:var(--tenue);font-size:15px;margin:0}
+
+/* Primer trabajo */
+.primero{list-style:none;counter-reset:paso;margin:0;padding:0;display:grid;gap:14px;max-width:820px}
+.primero li{counter-increment:paso;position:relative;padding:18px 20px 18px 74px;background:var(--fondo);border:1px solid var(--borde);border-radius:var(--radio)}
+.primero li::before{content:counter(paso);position:absolute;left:20px;top:18px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  background:var(--acento);color:var(--noche);font:700 16px/1 Outfit,"Segoe UI",system-ui,sans-serif}
+.primero h3{font-size:19px;margin-bottom:6px}
+.primero p{margin:0;color:var(--tenue);font-size:16px}
+
+/* Atajos */
+.atajos{width:100%;max-width:820px;border-collapse:collapse;font-size:16px}
+.atajos th{text-align:left;color:var(--tenue);font-weight:600;font-size:14px;padding:0 14px 10px;border-bottom:1px solid var(--borde-fuerte)}
+.atajos td{padding:12px 14px;border-bottom:1px solid var(--borde);vertical-align:top}
+.atajos td:first-child{white-space:nowrap;width:1%}
+kbd{display:inline-block;min-width:28px;padding:3px 8px;border:1px solid var(--borde-fuerte);border-bottom-width:3px;border-radius:7px;background:var(--fondo);
+  color:var(--blanco);font:600 14px/1.3 "Segoe UI",system-ui,sans-serif;text-align:center}
+.sep{color:var(--tenue);margin:0 6px}
+
+/* Problemas frecuentes */
+.acordeon{max-width:820px;border-top:1px solid var(--borde)}
+.acordeon details{border-bottom:1px solid var(--borde)}
+.acordeon summary{position:relative;cursor:pointer;list-style:none;padding:16px 44px 16px 4px;font-weight:600;color:var(--blanco)}
+.acordeon summary::-webkit-details-marker{display:none}
+.acordeon summary::after{content:"+";position:absolute;right:10px;top:10px;font-size:26px;font-weight:400;color:var(--acento);transition:transform .2s}
+.acordeon details[open] summary::after{transform:rotate(45deg)}
+.acordeon summary:focus-visible{outline:3px solid var(--oro);outline-offset:2px;border-radius:6px}
+.acordeon p{padding:0 4px 18px;margin:0;color:var(--texto)}
+.ayuda-fin{margin-top:20px;color:var(--tenue)}
+
+/* Compatibilidad y novedades */
+.dos-col{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.compat{margin:0}
+.compat div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--borde)}
+.compat dt{color:var(--tenue)}
+.compat dd{margin:0;color:var(--blanco);font-weight:600;text-align:right}
+.version h3{font-size:20px}
+.version h3 span{font:500 14px "Segoe UI",system-ui,sans-serif;color:var(--tenue);margin-left:8px;letter-spacing:0}
+.version ul{margin:0;padding-left:20px;color:var(--texto)}
+.acciones.centro{justify-content:center}
+.tarjetas.dos{grid-template-columns:repeat(2,1fr)}
+
 /* Celular */
 @media (max-width:900px){
+  .funciones{grid-template-columns:repeat(2,1fr)}
+  .leyenda{columns:1}
+  .dos-col,.tarjetas.dos{grid-template-columns:1fr}
   .portada{grid-template-columns:1fr;padding:52px 0 36px;gap:28px}
   .portada-fotos{max-width:560px;width:100%;margin:0 auto}
   .tarjetas,.guias{grid-template-columns:1fr}
@@ -186,4 +311,11 @@ a,button{cursor:pointer}
   .entrada{font-size:18px}
   .foto{flex-basis:92%}
   .texto figure{width:100%}
+  .funciones{grid-template-columns:1fr}
 }
+
+/* Inicio: «Pruébalo en vivo» debajo de cada tarjeta de plugin, centrado y con su color */
+.tarjeta-celda{display:flex;flex-direction:column;gap:12px}
+.tarjeta-celda>.tarjeta{flex:1}
+.tarjeta-demo{align-self:center;color:var(--acento);font-weight:600;text-decoration:none;padding:6px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--acento) 45%,transparent)}
+.tarjeta-demo:hover{background:color-mix(in srgb,var(--acento) 14%,transparent)}
